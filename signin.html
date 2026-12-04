@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sign in | Dr Kampa Lavanya</title><link rel="stylesheet" href="style.css"><script src="theme.js"></script></head><body>
+<nav><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="patents.html">Patents</a><a href="programs.html">Programs</a><a href="talks.html">Talks</a><a href="students.html">Students</a><a href="notes.html">Lecture Notes</a><a href="contact.html">Contact</a></nav>
+<main class="auth-page">
+  <section class="auth-card card" aria-labelledby="signin-title">
+    <h1 id="signin-title">Sign in</h1>
+    <p class="mu">Faculty portal access. Backend authentication will connect here.</p>
+    <form class="auth-form" id="signin-form" action="#" method="post" novalidate>
+      <label>Email
+        <input type="email" name="email" id="email" autocomplete="username" required placeholder="you@university.edu">
+      </label>
+      <label>Password
+        <input type="password" name="password" id="password" autocomplete="current-password" required placeholder="••••••••">
+      </label>
+      <button type="submit" class="btn auth-submit">Sign in</button>
+      <p class="auth-note mu" id="signin-status" role="status">Placeholder only — wire this form to your API later.</p>
+    </form>
+  </section>
+</main>
+<footer>© Dr Kampa Lavanya · Acharya Nagarjuna University · Last updated November 2026</footer>
+<script>
+(function () {
+  var form = document.getElementById('signin-form');
+  var status = document.getElementById('signin-status');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.textContent = 'Sign-in API not connected yet. Ready for backend integration.';
+  });
+})();
+</script>
+</body></html>

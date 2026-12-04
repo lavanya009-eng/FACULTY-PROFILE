@@ -1,7 +1,323 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dr Kampa Lavanya | Research & Publications</title><link rel="stylesheet" href="style.css"></head><body>
-<nav><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html" class=on>Research</a><a href="projects.html">Projects</a><a href="patents.html">Patents</a><a href="programs.html">Programs</a><a href="talks.html">Talks</a><a href="students.html">Students</a><a href="notes.html">Lecture Notes</a><a href="contact.html">Contact</a></nav><div class="mini"><img src="photo.jpg" alt=""><div><b>Dr Kampa Lavanya</b><span>Assistant Professor, CSE, Acharya Nagarjuna University</span></div></div><main><h2>Research & Publications</h2><p class="mu">A selection of representative work. Complete lists: <a href="https://scholar.google.co.in/citations?user=dmVU--EAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0003-0213-2528" target="_blank" rel="noopener">ORCID</a> · <a href="https://dblp.org/pid/286/2631.html" target="_blank" rel="noopener">DBLP</a></p><input id="q" placeholder="Search publications…" style="width:100%"><div id="list"></div><h3 class="s">Publication Summary</h3><div class="wrap"><table><tr><th>Category</th><th>Count</th></tr><tr><td>SCI/SCIE journal articles</td><td>12+</td></tr><tr><td>Scopus indexed publications</td><td>10+</td></tr><tr><td>Conference proceedings (Springer)</td><td>8+</td></tr><tr><td>Book chapters</td><td>6+</td></tr></table></div></main>
-<footer>© Dr Kampa Lavanya · Acharya Nagarjuna University · Last updated November 2026</footer><script>const P=[["2027", "Benchmarking Quantum Optimization Algorithms for the 0–1 Knapsack Problem Using Qiskit", "Lecture Notes in Networks and Systems", "10.1007/978-3-032-30960-0_42", ""], ["2026", "A systematic survey on ECG-based biometric authentication using deep learning and traditional machine learning algorithms", "Journal of Integrated Science and Technology, Vol. 14, Issue 7", "10.62110/sciencein.jist.2026.v14.1612", ""], ["2025", "A Two-Level Framework for CXR Image Enhancement with Gradient Assisted Guided Based CLAHE", "ICACCTech", "10.1109/ICACCTech65084.2024.00086", ""], ["2024", "BT-CNN: A Balanced Binary Tree Architecture for Classification of Brain Tumour Using MRI Imaging", "Frontiers in Physiology, Vol. 15, Article 1349111", "10.3389/fphys.2024.1349111", "SCI, Impact Factor 3.4"], ["2024", "Detection of COVID-19 using edge devices by a light-weight convolutional neural network from chest X-ray images", "BMC Medical Imaging, Vol. 24, No. 1", "10.1186/s12880-023-01155-7", "SCI, Impact Factor 3.2"], ["2024", "Feature selection method on twitter dataset with part-of-speech (PoS) pattern applied to traffic analysis", "Int. J. of System Assurance Engineering and Management, Vol. 15, Issue 1", "10.1007/s13198-022-01677-3", ""], ["2024", "A Hybrid Framework for Retinal Image Enhancement on Local DR Data Using ECLAHE and IWF", "Springer conference volume", "10.1007/978-981-99-9040-5_27", ""], ["2024", "IDS-PSO-BAE: The Ensemble Method for Intrusion Detection System Using Bagging–Autoencoder and PSO", "Springer conference volume", "10.1007/978-981-99-4071-4_61", ""], ["2023", "Gene Expression Data Classification with Robust Sparse Logistic Regression using Fused Regularization", "Int. J. of Ad Hoc and Ubiquitous Computing, Vol. 42, No. 4", "10.1504/IJAHUC.2023.130470", "SCIE, Impact Factor 0.7"], ["2022", "Deep Reinforcement Extreme Learning Machines for Secured Routing in Internet of Things (IoT) Applications", "Intelligent Automation & Soft Computing, Vol. 34, Issue 2", "10.32604/iasc.2022.023055", ""], ["2022", "Feature selection with a deep learning based high-performance computing model for traffic flow analysis of Twitter data", "The Journal of Supercomputing, Vol. 78, Issue 13", "10.1007/s11227-022-04468-6", ""], ["2021", "An Additive Sparse Logistic Regularization Method for Cancer Classification in Microarray Data", "The International Arab Journal of Information Technology, Vol. 18, No. 2", "10.34028/IAJIT/18/2/10", "SCIE, Impact Factor 0.654"], ["2021", "An integrated intrusion detection system using correlation-based attribute selection and artificial neural network", "Transactions on Emerging Telecommunications Technologies, Vol. 32, Issue 2", "10.1002/ett.4014", ""], ["2021", "Cluster analysis of mixed data based on Feature Space Instance Cluster Closeness Metric", "Chemometrics and Intelligent Laboratory Systems, Vol. 215", "10.1016/j.chemolab.2021.104370", ""], ["2020", "Chicken swarm foraging algorithm for big data classification using the deep belief network classifier", "Data Technologies and Applications, Vol. 55, Issue 3", "10.1108/DTA-08-2019-0146", ""], ["2019", "Distributed Based Serial Regression Multiple Imputation for High Dimensional Multivariate Data in Multicore Environment of Cloud", "Int. J. of Ambient Computing and Intelligence, Vol. 10, No. 2", "10.4018/IJACI.2019040105", "SCOPUS Impact Score 1.39"], ["2016", "A hybrid model for rice disease diagnosis using entropy based neuro genetic algorithm", "Int. J. of Agricultural and Environmental Information Systems, Vol. 7, Issue 2", "10.4018/IJAEIS.2016040103", ""]];const e=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function draw(){const t=document.getElementById("q").value.toLowerCase();document.getElementById("list").innerHTML=P.filter(p=>p.join(" ").toLowerCase().includes(t)).map(p=>`<div class="card"><div class="top"><h3>${e(p[1])}</h3><span class="yr">${p[0]}</span></div><div class="mu">${e(p[2])} · <a href="https://doi.org/${p[3]}" target="_blank" rel="noopener">DOI ${p[3]}</a>${p[4]?" · "+e(p[4]):""}</div></div>`).join("")||'<p class="mu">No matches.</p>'}
-document.getElementById("q").oninput=draw;draw()</script></body></html>
+<title>Dr Kampa Lavanya | Research & Publications</title><link rel="stylesheet" href="style.css"><script src="theme.js"></script></head><body>
+<nav><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html" class=on>Research</a><a href="projects.html">Projects</a><a href="patents.html">Patents</a><a href="programs.html">Programs</a><a href="talks.html">Talks</a><a href="students.html">Students</a><a href="notes.html">Lecture Notes</a><a href="contact.html">Contact</a></nav>
+<main class="pubs-page">
+  <section class="profile-banner">
+    <div class="profile-banner-main">
+      <img class="profile-avatar" src="photo.jpg" alt="Dr Kampa Lavanya">
+      <div class="profile-copy">
+        <p class="profile-kicker">Faculty research profile</p>
+        <h1>Dr Kampa Lavanya</h1>
+        <ul class="profile-meta">
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16v12H4z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Assistant Professor (Grade-I)
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M5 10v5c0 2 3.1 4 7 4s7-2 7-4v-5"/></svg>
+            Department of Computer Science and Engineering
+          </li>
+          <li>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-4.4 7-10a7 7 0 1 0-14 0c0 5.6 7 10 7 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+            Acharya Nagarjuna University, Guntur
+          </li>
+        </ul>
+        <div class="profile-links">
+          <a class="brand-link" href="https://vidwan.inflibnet.ac.in/profile/200413" target="_blank" rel="noopener"><img src="icons/inflibnet-icon.png" alt="" width="16" height="16">Vidwan</a>
+          <a class="brand-link" href="https://orcid.org/0000-0003-0213-2528" target="_blank" rel="noopener"><img src="icons/orcid.svg" alt="" width="16" height="16">ORCID</a>
+          <a class="brand-link" href="https://scholar.google.co.in/citations?user=dmVU--EAAAAJ&hl=en" target="_blank" rel="noopener"><img src="icons/googlescholar.svg" alt="" width="16" height="16">Google Scholar</a>
+          <a class="brand-link" href="https://dblp.org/pid/286/2631.html" target="_blank" rel="noopener"><img src="icons/dblp.svg" alt="" width="16" height="16">DBLP</a>
+        </div>
+      </div>
+    </div>
+    <div class="profile-id-card">
+      <img class="profile-id-logo" src="icons/vidwan-logo.png" alt="Vidwan">
+      <a class="profile-id-value" href="https://vidwan.inflibnet.ac.in/profile/200413" target="_blank" rel="noopener">200413</a>
+      <a class="profile-id-orcid" href="https://orcid.org/0000-0003-0213-2528" target="_blank" rel="noopener">
+        <img src="icons/orcid.svg" alt="ORCID" width="18" height="18">
+        <span>0000-0003-0213-2528</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="pubs-head">
+    <div>
+      <h2>Research &amp; Publications</h2>
+      <p class="mu">Peer-reviewed articles, books, proceedings, and academic contributions</p>
+    </div>
+    <div class="pubs-metrics" id="metrics"></div>
+  </div>
+
+  <div class="type-pills" id="type-pills" role="tablist" aria-label="Publication type"></div>
+
+  <div class="find-box card">
+    <div class="find-top">
+      <strong>Find publications</strong>
+      <div class="match-pills" id="match-pills">
+        <button type="button" class="match on" data-match="all">All fields</button>
+        <button type="button" class="match" data-match="title">Title</button>
+        <button type="button" class="match" data-match="doi">DOI</button>
+        <button type="button" class="match" data-match="venue">Journal</button>
+      </div>
+    </div>
+    <div class="find-row">
+      <input id="q" type="search" placeholder="Type keywords, title, journal, or paste a DOI (e.g. 10.1007/…)" aria-label="Search publications">
+      <button type="button" class="btn" id="search-btn">Search</button>
+      <button type="button" class="btn ghost" id="reset-btn">Reset</button>
+    </div>
+  </div>
+
+  <div class="pubs-results">
+    <div class="pubs-toolbar">
+      <p class="showing-badge" id="showing">Loading…</p>
+      <div class="sort-wrap">
+        <span class="sort-caption">Sort by</span>
+        <div class="sort-dd" id="sort-dd">
+          <button type="button" class="sort-trigger" id="sort-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span id="sort-label-text">Year (newest)</span>
+            <svg class="sort-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="sort-menu" id="sort-menu" role="listbox" hidden>
+            <li role="option" data-value="year_desc" aria-selected="true">Year (newest)</li>
+            <li role="option" data-value="year_asc">Year (oldest)</li>
+            <li role="option" data-value="title_asc">Title (A–Z)</li>
+            <li role="option" data-value="title_desc">Title (Z–A)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="list" class="pub-list"></div>
+    <div id="pager" class="pager"></div>
+  </div>
+</main>
+<footer>© Dr Kampa Lavanya · Acharya Nagarjuna University · Last updated November 2026</footer>
+<script>
+(function () {
+  var PAGE = 10;
+  var state = { pubs: [], filtered: [], type: 'all', match: 'all', q: '', sort: 'year_desc', page: 1 };
+  var TYPE_LABEL = { all: 'All', journal: 'Journal Articles', conference: 'Conference Papers', chapter: 'Book Chapters', book: 'Books', other: 'Other' };
+  var TYPE_CHIP = { journal: 'journal article', conference: 'conference paper', chapter: 'book chapter', book: 'book', other: 'publication' };
+
+  function esc(s) {
+    return String(s || '').replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; });
+  }
+
+  function counts(list) {
+    var c = { all: list.length, journal: 0, conference: 0, chapter: 0, book: 0, other: 0 };
+    list.forEach(function (p) { c[p.type] = (c[p.type] || 0) + 1; });
+    return c;
+  }
+
+  function renderPills() {
+    var c = counts(state.pubs);
+    var order = ['all', 'journal', 'conference', 'chapter', 'book', 'other'];
+    document.getElementById('type-pills').innerHTML = order.filter(function (k) { return k === 'all' || c[k] > 0; }).map(function (k) {
+      return '<button type="button" class="type-pill' + (state.type === k ? ' on' : '') + '" data-type="' + k + '">' + TYPE_LABEL[k] + ' <span>(' + c[k] + ')</span></button>';
+    }).join('');
+    document.getElementById('metrics').innerHTML =
+      '<div class="metric"><b>' + c.all + '</b><span>Total</span></div>' +
+      '<div class="metric"><b>' + c.journal + '</b><span>Articles</span></div>' +
+      '<div class="metric"><b>' + c.conference + '</b><span>Proceedings</span></div>' +
+      '<div class="metric"><b>' + (c.chapter + c.book) + '</b><span>Books / chapters</span></div>';
+  }
+
+  function applyFilters() {
+    var q = state.q.trim().toLowerCase();
+    state.filtered = state.pubs.filter(function (p) {
+      if (state.type !== 'all' && p.type !== state.type) return false;
+      if (!q) return true;
+      var hay = '';
+      if (state.match === 'title') hay = p.title || '';
+      else if (state.match === 'doi') hay = p.doi || '';
+      else if (state.match === 'venue') hay = p.venue || '';
+      else hay = [p.title, p.doi, p.venue, p.authors, p.note].join(' ');
+      return hay.toLowerCase().includes(q);
+    });
+    var dir = state.sort;
+    state.filtered.sort(function (a, b) {
+      if (dir === 'year_asc') return String(a.year).localeCompare(String(b.year)) || String(a.title).localeCompare(String(b.title));
+      if (dir === 'title_asc') return String(a.title).localeCompare(String(b.title));
+      if (dir === 'title_desc') return String(b.title).localeCompare(String(a.title));
+      return String(b.year).localeCompare(String(a.year)) || String(a.title).localeCompare(String(b.title));
+    });
+    var maxPage = Math.max(1, Math.ceil(state.filtered.length / PAGE));
+    if (state.page > maxPage) state.page = maxPage;
+    draw();
+  }
+
+  function draw() {
+    var start = (state.page - 1) * PAGE;
+    var slice = state.filtered.slice(start, start + PAGE);
+    var end = start + slice.length;
+    document.getElementById('showing').textContent = state.filtered.length
+      ? ('Showing ' + (start + 1) + '–' + end + ' of ' + state.filtered.length + ' publications')
+      : 'No publications match your filters';
+
+    var iconCal = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+    var iconDoc = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v6h6"/></svg>';
+    var iconLock = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+    var iconLink = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l1.4-1.4a5 5 0 0 0-7.1-7.1L10 5"/><path d="M14 11a5 5 0 0 0-7.1 0L5.5 12.4a5 5 0 0 0 7.1 7.1L14 19"/></svg>';
+
+    document.getElementById('list').innerHTML = slice.map(function (p) {
+      var source = p.source || (p.doi ? 'Crossref' : 'ORCID');
+      var sourceClass = source.toLowerCase() === 'scopus' ? 'src-scopus' : (source.toLowerCase() === 'crossref' ? 'src-crossref' : 'src-orcid');
+      var authors = p.authors
+        ? '<p class="pub-authors"><span class="k">Authors:</span> ' + esc(p.authors) + '</p>'
+        : '';
+      var venueLine = '';
+      if (p.venue || p.pages) {
+        venueLine = '<p class="pub-venue">' +
+          (p.venue ? '<span class="venue-name">' + esc(p.venue) + '</span>' : '') +
+          (p.venue && p.pages ? '<span class="dot">·</span>' : '') +
+          (p.pages ? '<span class="pages">Pages: ' + esc(p.pages) + '</span>' : '') +
+          '</p>';
+      }
+      var doi = p.doi
+        ? '<a class="doi-btn" href="https://doi.org/' + encodeURIComponent(p.doi) + '" target="_blank" rel="noopener">doi: ' + esc(p.doi) + '</a>'
+        : '';
+      var note = p.note ? '<span class="pub-tag accent">' + esc(p.note) + '</span>' : '';
+      var oa = p.oa ? '<span class="pub-tag oa">' + iconLock + ' open access</span>' : '';
+      var cr = '<span class="cite-badge crossref" title="Crossref citations"><span class="cite-label"><img src="icons/crossref.png" alt="" width="14" height="14">Crossref</span><em>' + Number(p.crossref || 0) + '</em></span>';
+      var sc = '<span class="cite-badge scopus" title="Scopus citations"><span class="cite-label"><img src="icons/scopus.png" alt="" width="14" height="14">Scopus</span><em>' + Number(p.scopus || 0) + '</em></span>';
+      var sourcePill = '<span class="source-pill ' + sourceClass + '">' + iconLink + ' Source: ' + esc(source) + '</span>';
+
+      return '<article class="pub-card">' +
+        '<div class="pub-top">' +
+          '<h3>' + esc(p.title) + '</h3>' +
+          '<div class="pub-chips">' +
+            '<span class="chip-meta">' + iconCal + esc(p.year || '—') + '</span>' +
+            '<span class="chip-meta">' + iconDoc + esc(TYPE_CHIP[p.type] || p.type) + '</span>' +
+          '</div>' +
+        '</div>' +
+        authors +
+        venueLine +
+        '<div class="pub-foot">' +
+          '<div class="pub-foot-left">' + cr + sc + doi + note + '</div>' +
+          '<div class="pub-foot-right">' + sourcePill + oa + '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('') || '<p class="mu empty-pubs">No matches.</p>';
+
+    var pages = Math.max(1, Math.ceil(state.filtered.length / PAGE));
+    var html = '';
+    if (pages > 1) {
+      html += '<button type="button" class="page-btn" data-page="' + (state.page - 1) + '"' + (state.page === 1 ? ' disabled' : '') + '>Prev</button>';
+      for (var i = 1; i <= pages; i++) {
+        if (pages > 9 && Math.abs(i - state.page) > 2 && i !== 1 && i !== pages) {
+          if (i === 2 || i === pages - 1) html += '<span class="mu">…</span>';
+          continue;
+        }
+        html += '<button type="button" class="page-btn' + (i === state.page ? ' on' : '') + '" data-page="' + i + '">' + i + '</button>';
+      }
+      html += '<button type="button" class="page-btn" data-page="' + (state.page + 1) + '"' + (state.page === pages ? ' disabled' : '') + '>Next</button>';
+    }
+    document.getElementById('pager').innerHTML = html;
+  }
+
+  document.getElementById('type-pills').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-type]');
+    if (!b) return;
+    state.type = b.dataset.type;
+    state.page = 1;
+    renderPills();
+    applyFilters();
+  });
+  document.getElementById('match-pills').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-match]');
+    if (!b) return;
+    state.match = b.dataset.match;
+    document.querySelectorAll('.match').forEach(function (x) { x.classList.toggle('on', x === b); });
+    state.page = 1;
+    applyFilters();
+  });
+  document.getElementById('search-btn').addEventListener('click', function () {
+    state.q = document.getElementById('q').value;
+    state.page = 1;
+    applyFilters();
+  });
+  document.getElementById('q').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      state.q = e.target.value;
+      state.page = 1;
+      applyFilters();
+    }
+  });
+  document.getElementById('reset-btn').addEventListener('click', function () {
+    state.q = '';
+    state.type = 'all';
+    state.match = 'all';
+    state.sort = 'year_desc';
+    state.page = 1;
+    document.getElementById('q').value = '';
+    document.getElementById('sort-label-text').textContent = 'Year (newest)';
+    document.querySelectorAll('#sort-menu [role="option"]').forEach(function (li) {
+      li.setAttribute('aria-selected', li.dataset.value === 'year_desc' ? 'true' : 'false');
+    });
+    document.querySelectorAll('.match').forEach(function (x) { x.classList.toggle('on', x.dataset.match === 'all'); });
+    renderPills();
+    applyFilters();
+  });
+  (function setupSort() {
+    var dd = document.getElementById('sort-dd');
+    var trigger = document.getElementById('sort-trigger');
+    var menu = document.getElementById('sort-menu');
+    var label = document.getElementById('sort-label-text');
+    var labels = { year_desc: 'Year (newest)', year_asc: 'Year (oldest)', title_asc: 'Title (A–Z)', title_desc: 'Title (Z–A)' };
+    function close() {
+      menu.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      dd.classList.remove('open');
+    }
+    function open() {
+      menu.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      dd.classList.add('open');
+    }
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (menu.hidden) open(); else close();
+    });
+    menu.addEventListener('click', function (e) {
+      var opt = e.target.closest('[data-value]');
+      if (!opt) return;
+      state.sort = opt.dataset.value;
+      label.textContent = labels[state.sort] || state.sort;
+      menu.querySelectorAll('[role="option"]').forEach(function (li) {
+        li.setAttribute('aria-selected', li === opt ? 'true' : 'false');
+      });
+      state.page = 1;
+      applyFilters();
+      close();
+    });
+    document.addEventListener('click', function (e) {
+      if (!dd.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') close();
+    });
+  })();
+  document.getElementById('pager').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-page]');
+    if (!b || b.disabled) return;
+    var p = Number(b.dataset.page);
+    if (!p) return;
+    state.page = p;
+    draw();
+    document.getElementById('showing').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  fetch('publications.json')
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      state.pubs = data || [];
+      renderPills();
+      applyFilters();
+    })
+    .catch(function () {
+      document.getElementById('showing').textContent = 'Could not load publications.json';
+    });
+})();
+</script>
+</body></html>

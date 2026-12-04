@@ -1,0 +1,11 @@
+Ph.D. Degree Certificate
+==============================
+Name          : Dr Kampa Lavanya
+Degree / Doc  : Ph.D. Degree Certificate
+Branch        : CSE
+Institution   : JNTUA College of Engineering, Anantapur
+Year          : 2020
+Score / Status: Awarded
+
+This is a placeholder document for the faculty profile website.
+Replace this file with the official scanned certificate (PDF/JPG).

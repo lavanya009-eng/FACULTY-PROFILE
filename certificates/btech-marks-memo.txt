@@ -1,0 +1,11 @@
+B.Tech Marks Memorandum
+==============================
+Name          : Dr Kampa Lavanya
+Degree / Doc  : B.Tech Marks Memorandum
+Branch        : CSE
+Institution   : Narayana Engineering College, Nellore
+Year          : 2004
+Score / Status: 62.08%
+
+This is a placeholder document for the faculty profile website.
+Replace this file with the official scanned certificate (PDF/JPG).

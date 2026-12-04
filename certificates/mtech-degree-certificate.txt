@@ -1,0 +1,11 @@
+M.Tech Degree Certificate
+==============================
+Name          : Dr Kampa Lavanya
+Degree / Doc  : M.Tech Degree Certificate
+Branch        : CSE
+Institution   : JNTU College of Engineering, Kukatpally, Hyderabad
+Year          : 2010
+Score / Status: 81.6%
+
+This is a placeholder document for the faculty profile website.
+Replace this file with the official scanned certificate (PDF/JPG).

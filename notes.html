@@ -1,12 +1,262 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dr Kampa Lavanya | Lecture Notes</title><link rel="stylesheet" href="style.css"></head><body>
-<nav><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="patents.html">Patents</a><a href="programs.html">Programs</a><a href="talks.html">Talks</a><a href="students.html">Students</a><a href="notes.html" class=on>Lecture Notes</a><a href="contact.html">Contact</a></nav><div class="mini"><img src="photo.jpg" alt=""><div><b>Dr Kampa Lavanya</b><span>Assistant Professor, CSE, Acharya Nagarjuna University</span></div></div><main><h2>Lecture Notes</h2><p class="mu">Choose a course to filter, then read online or download.</p>
-<select id="course"><option value="">All courses</option></select><div id="nl"></div><div id="viewer"></div></main>
-<footer>© Dr Kampa Lavanya · Acharya Nagarjuna University · Last updated November 2026</footer><script src="notes.js"></script><script>
-const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const N=window.NOTES||[],sel=document.getElementById("course"),L=document.getElementById("nl"),V=document.getElementById("viewer");
-[...new Set(N.map(n=>n.course))].forEach(c=>sel.add(new Option(c,c)));
-function show(){const c=sel.value;const r=N.filter(n=>!c||n.course===c);L.innerHTML=r.length?r.map((n,i)=>`<div class="card"><div class="top"><h3>${e(n.title)}</h3><span class="yr">${e(n.date||"")}</span></div><div class="mu">${e(n.course)} · <a href="#" data-f="${e(n.file)}">Read here</a> · <a href="${e(n.file)}" target="_blank" rel="noopener">Open in new tab</a> · <a href="${e(n.file)}" download>Download</a></div></div>`).join(""):'<p class="mu">No notes have been added yet.</p>';
-L.querySelectorAll("[data-f]").forEach(a=>a.onclick=ev=>{ev.preventDefault();V.innerHTML=`<iframe src="${a.dataset.f}" sandbox="allow-scripts allow-popups"></iframe>`;V.scrollIntoView()})}
-sel.onchange=show;show();</script></body></html>
+<title>Dr Kampa Lavanya | Lecture Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><script src="theme.js"></script></head><body>
+<nav><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="patents.html">Patents</a><a href="programs.html">Programs</a><a href="talks.html">Talks</a><a href="students.html">Students</a><a href="notes.html" class=on>Lecture Notes</a><a href="contact.html">Contact</a></nav>
+<main class="pubs-page notes-page">
+  <div class="notes-layout">
+    <aside class="notes-side">
+      <section class="notes-profile">
+        <img class="notes-profile-photo" src="photo.jpg" alt="Dr Kampa Lavanya">
+        <div class="notes-profile-copy">
+          <p class="profile-kicker">Course materials</p>
+          <h1>Lecture Notes</h1>
+          <p class="notes-profile-name">Dr Kampa Lavanya</p>
+          <p class="mu">Assistant Professor, CSE<br>Acharya Nagarjuna University</p>
+        </div>
+      </section>
+
+      <div class="notes-side-kpis" id="notes-metrics">
+        <div class="notes-kpi"><b id="m-total">0</b><span>Total units</span></div>
+        <div class="notes-kpi"><b id="m-courses">0</b><span>Courses</span></div>
+        <div class="notes-kpi"><b id="m-shown">0</b><span>Showing</span></div>
+        <div class="notes-kpi"><b id="m-latest">—</b><span>Latest update</span></div>
+      </div>
+
+      <div class="notes-side-tip">
+        <span class="notes-tip-mark" aria-hidden="true">i</span>
+        <div>
+          <strong>How to use</strong>
+          <p class="mu">Filter by course, then read in-page, open a new tab, or download the unit HTML.</p>
+        </div>
+      </div>
+    </aside>
+
+    <section class="notes-results">
+      <div class="notes-toolbar">
+        <div class="notes-toolbar-copy">
+          <h2>Notes library</h2>
+          <p class="mu">Choose a course, then open a unit</p>
+        </div>
+        <div class="notes-filters" role="group" aria-label="Notes filters">
+          <div class="notes-control">
+            <span class="notes-control-label">Course</span>
+            <div class="sort-dd notes-course-dd" id="notes-course-dd">
+              <button type="button" class="sort-trigger" id="notes-course-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span id="notes-course-label">All courses</span>
+                <svg class="sort-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <ul class="sort-menu" id="notes-course-menu" role="listbox" hidden>
+                <li role="option" data-value="" aria-selected="true">All courses</li>
+              </ul>
+            </div>
+          </div>
+          <div class="notes-control">
+            <span class="notes-control-label">Sort by</span>
+            <div class="sort-dd" id="notes-sort-dd">
+              <button type="button" class="sort-trigger" id="notes-sort-trigger" aria-haspopup="listbox" aria-expanded="false">
+                <span id="notes-sort-label">Unit order</span>
+                <svg class="sort-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <ul class="sort-menu" id="notes-sort-menu" role="listbox" hidden>
+                <li role="option" data-value="unit" aria-selected="true">Unit order</li>
+                <li role="option" data-value="title_asc">Title (A–Z)</li>
+                <li role="option" data-value="title_desc">Title (Z–A)</li>
+                <li role="option" data-value="date_desc">Date (newest)</li>
+                <li role="option" data-value="date_asc">Date (oldest)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="notes-list" id="nl"></div>
+    </section>
+  </div>
+
+  <section class="notes-viewer-block" id="viewer-wrap" hidden>
+    <div class="notes-viewer-head">
+      <div>
+        <h2 id="viewer-title">Reading</h2>
+        <p class="mu" id="viewer-sub">In-page preview</p>
+      </div>
+      <button type="button" class="btn ghost" id="viewer-close">Close preview</button>
+    </div>
+    <div id="viewer"></div>
+  </section>
+</main>
+<footer>© Dr Kampa Lavanya · Acharya Nagarjuna University · Last updated November 2026</footer>
+<script src="notes.js"></script>
+<script>
+(function () {
+  var e = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]; }); };
+  var N = window.NOTES || [];
+  var L = document.getElementById("nl");
+  var V = document.getElementById("viewer");
+  var wrap = document.getElementById("viewer-wrap");
+  var sortState = "unit";
+  var courseState = "";
+  var courses = [...new Set(N.map(function (n) { return n.course; }))];
+
+  var courseDd = document.getElementById("notes-course-dd");
+  var courseTrigger = document.getElementById("notes-course-trigger");
+  var courseMenu = document.getElementById("notes-course-menu");
+  var courseLabel = document.getElementById("notes-course-label");
+  var sortDd = document.getElementById("notes-sort-dd");
+  var sortTrigger = document.getElementById("notes-sort-trigger");
+  var sortMenu = document.getElementById("notes-sort-menu");
+  var sortLabel = document.getElementById("notes-sort-label");
+
+  courses.forEach(function (c) {
+    var li = document.createElement("li");
+    li.setAttribute("role", "option");
+    li.setAttribute("data-value", c);
+    li.setAttribute("aria-selected", "false");
+    li.textContent = c;
+    courseMenu.appendChild(li);
+  });
+
+  document.getElementById("m-total").textContent = String(N.length);
+  document.getElementById("m-courses").textContent = String(courses.length);
+
+  function latestDate(rows) {
+    var d = rows.map(function (n) { return n.date || ""; }).filter(Boolean).sort().reverse()[0];
+    return d || "—";
+  }
+
+  function sorted(rows) {
+    var out = rows.slice();
+    out.sort(function (a, b) {
+      var at = (a.title || "").toLowerCase(), bt = (b.title || "").toLowerCase();
+      var ad = a.date || "", bd = b.date || "";
+      if (sortState === "title_asc") return at.localeCompare(bt);
+      if (sortState === "title_desc") return bt.localeCompare(at);
+      if (sortState === "date_desc") return bd.localeCompare(ad) || at.localeCompare(bt);
+      if (sortState === "date_asc") return ad.localeCompare(bd) || at.localeCompare(bt);
+      return String(a.title || "").localeCompare(String(b.title || ""), undefined, { numeric: true });
+    });
+    return out;
+  }
+
+  function closeDd(dd, menu, trigger) {
+    dd.classList.remove("open");
+    menu.hidden = true;
+    trigger.setAttribute("aria-expanded", "false");
+  }
+
+  function toggleDd(dd, menu, trigger, otherClose) {
+    var willOpen = !dd.classList.contains("open");
+    otherClose();
+    if (willOpen) {
+      dd.classList.add("open");
+      menu.hidden = false;
+      trigger.setAttribute("aria-expanded", "true");
+    } else {
+      closeDd(dd, menu, trigger);
+    }
+  }
+
+  function show() {
+    var r = sorted(N.filter(function (n) { return !courseState || n.course === courseState; }));
+    document.getElementById("m-shown").textContent = String(r.length);
+    document.getElementById("m-latest").textContent = latestDate(r);
+
+    if (!r.length) {
+      L.innerHTML = '<div class="empty-pubs">No notes have been added yet.</div>';
+      return;
+    }
+
+    var icoRead = '<svg class="note-act-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var icoOpen = '<svg class="note-act-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h6"/></svg>';
+    var icoDl = '<svg class="note-act-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>';
+
+    L.innerHTML = r.map(function (n, i) {
+      var idx = String(i + 1).padStart(2, "0");
+      return '<article class="note-card">' +
+        '<div class="project-index" aria-hidden="true">' + idx + '</div>' +
+        '<div class="note-card-main">' +
+          '<div class="note-card-row">' +
+            '<div class="note-unit-block">' +
+              '<h3 class="note-unit">' + e(n.title) + '</h3>' +
+              '<div class="note-card-meta">' +
+                '<span class="note-course">' + e(n.course) + '</span>' +
+                '<span class="note-meta-dot" aria-hidden="true"></span>' +
+                '<span class="note-date">' + e(n.date || "Undated") + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="note-actions">' +
+              '<button type="button" class="note-act note-act-primary note-read" data-f="' + e(n.file) + '" data-t="' + e(n.title) + '" data-c="' + e(n.course) + '">' + icoRead + '<span>Read here</span></button>' +
+              '<a class="note-act" href="' + e(n.file) + '" target="_blank" rel="noopener">' + icoOpen + '<span>Open tab</span></a>' +
+              '<a class="note-act" href="' + e(n.file) + '" download>' + icoDl + '<span>Download</span></a>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    L.querySelectorAll(".note-read").forEach(function (btn) {
+      btn.onclick = function () {
+        document.getElementById("viewer-title").textContent = btn.dataset.t || "Reading";
+        document.getElementById("viewer-sub").textContent = (btn.dataset.c || "") + " · in-page preview";
+        V.innerHTML = '<iframe src="' + btn.dataset.f + '" title="' + e(btn.dataset.t || "Lecture note") + '" sandbox="allow-scripts allow-popups"></iframe>';
+        wrap.hidden = false;
+        wrap.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    });
+  }
+
+  document.getElementById("viewer-close").onclick = function () {
+    wrap.hidden = true;
+    V.innerHTML = "";
+  };
+
+  courseTrigger.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    toggleDd(courseDd, courseMenu, courseTrigger, function () {
+      closeDd(sortDd, sortMenu, sortTrigger);
+    });
+  });
+
+  courseMenu.addEventListener("click", function (ev) {
+    var opt = ev.target.closest("[role='option']");
+    if (!opt) return;
+    Array.prototype.forEach.call(courseMenu.querySelectorAll("[role='option']"), function (li) {
+      li.setAttribute("aria-selected", li === opt ? "true" : "false");
+    });
+    courseState = opt.getAttribute("data-value") || "";
+    courseLabel.textContent = opt.textContent;
+    closeDd(courseDd, courseMenu, courseTrigger);
+    show();
+  });
+
+  sortTrigger.addEventListener("click", function (ev) {
+    ev.stopPropagation();
+    toggleDd(sortDd, sortMenu, sortTrigger, function () {
+      closeDd(courseDd, courseMenu, courseTrigger);
+    });
+  });
+
+  sortMenu.addEventListener("click", function (ev) {
+    var opt = ev.target.closest("[role='option']");
+    if (!opt) return;
+    Array.prototype.forEach.call(sortMenu.querySelectorAll("[role='option']"), function (li) {
+      li.setAttribute("aria-selected", li === opt ? "true" : "false");
+    });
+    sortState = opt.getAttribute("data-value");
+    sortLabel.textContent = opt.textContent;
+    closeDd(sortDd, sortMenu, sortTrigger);
+    show();
+  });
+
+  document.addEventListener("click", function () {
+    closeDd(courseDd, courseMenu, courseTrigger);
+    closeDd(sortDd, sortMenu, sortTrigger);
+  });
+
+  show();
+})();
+</script>
+</body></html>

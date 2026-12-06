@@ -269,7 +269,7 @@ Rain → test Wind → Strong: No; Weak: Yes
 <p>Substitute:</p><div class="formula">\[P(C\mid +)=\frac{0.98(0.008)}{0.98(0.008)+0.03(0.992)}\]</div>
 <div class="formula">\[=\frac{0.00784}{0.00784+0.02976}=\frac{0.00784}{0.03760}\]</div>
 <div class="takeaway"><strong>Posterior probability ≈ 0.2085 = 20.85%.</strong> Despite a 98% sensitivity and 97% specificity, a positive test in this low-prevalence population gives a posterior probability of about 20.85% under the stated assumptions. This illustrates the base-rate effect.</div>
-<h4>Explain with 10,000 people</h4><table><tr><th>Group</th><th>Number</th><th>Positive tests</th></tr><tr><td>Have disease (0.8%)</td><td>80</td><td>78.4 expected true positives</td></tr><tr><td>Do not have disease</td><td>9,920</td><td>297.6 expected false positives</td></tr><tr><td>Total positive</td><td>—</td><td>376</td></tr></table>
+<h4>Explain with 10,000 people</h4><table><tr><th>Group</th><th>Number</th><th>Positive tests</th></tr><tr><td>Have disease (0.8%)</td><td>80</td><td>78.4 expected true positives</td></tr><tr><td>Do not have disease</td><td>9,920</td><td>297.6 expected false positives</td></tr><tr><td>Total positive</td><td>-</td><td>376</td></tr></table>
 <p>Expected fraction of positive tests that are true positives: \(78.4/376=20.85\%\). Fractional counts are expected values, not literal partial people.</p>
 <div class="warning">This is a textbook probability illustration, not an interpretation of any individual's medical result. Actual clinical testing and diagnosis require professional interpretation and context.</div>
 <h3>21. MAP and Maximum Likelihood Hypotheses</h3>
@@ -280,7 +280,7 @@ Rain → test Wind → Strong: No; Weak: Yes
 <p>If all hypotheses have equal prior probability, a MAP hypothesis is also an ML hypothesis.</p>
 <h3 id="conceptbayes">22. Bayes Theorem and Concept Learning</h3>
 <p>Consider a finite hypothesis space \(H\), instance space \(X\), target concept \(c:X\to\{0,1\}\), and noise-free training data \(D\).</p>
-<p>Under the assumptions in the slides—uniform prior over hypotheses, target concept contained in H, and noise-free labels—the likelihood is:</p>
+<p>Under the assumptions in the slides-uniform prior over hypotheses, target concept contained in H, and noise-free labels-the likelihood is:</p>
 <div class="formula">\[P(D\mid h)=\begin{cases}1,&h\text{ is consistent with }D\\0,&h\text{ is inconsistent with }D\end{cases}\]</div>
 <p>Therefore inconsistent hypotheses receive posterior probability zero. Every consistent hypothesis receives equal posterior probability under a uniform prior:</p>
 <div class="formula">\[P(h\mid D)=\begin{cases}\frac{1}{|VS_{H,D}|},&h\in VS_{H,D}\\0,&h\notin VS_{H,D}\end{cases}\]</div>

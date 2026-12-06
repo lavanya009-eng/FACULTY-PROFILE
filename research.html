@@ -7,7 +7,6 @@
     <div class="profile-banner-main">
       <img class="profile-avatar" src="photo.jpg" alt="Dr Kampa Lavanya">
       <div class="profile-copy">
-        <p class="profile-kicker">Faculty research profile</p>
         <h1>Dr Kampa Lavanya</h1>
         <ul class="profile-meta">
           <li>
@@ -24,7 +23,8 @@
           </li>
         </ul>
         <div class="profile-links">
-          <a class="brand-link" href="https://vidwan.inflibnet.ac.in/profile/200413" target="_blank" rel="noopener"><img src="icons/inflibnet-icon.png" alt="" width="16" height="16">Vidwan</a>
+          <a class="brand-link" href="https://vidwan.inflibnet.ac.in/profile/200413" target="_blank" rel="noopener"><img src="icons/vidwan-icon.png" alt="" width="16" height="16">Vidwan</a>
+          <a class="brand-link" href="https://sherni.inflibnet.ac.in/" target="_blank" rel="noopener"><img src="icons/sherni-icon.png" alt="" width="16" height="16">SheRNI</a>
           <a class="brand-link" href="https://orcid.org/0000-0003-0213-2528" target="_blank" rel="noopener"><img src="icons/orcid.svg" alt="" width="16" height="16">ORCID</a>
           <a class="brand-link" href="https://scholar.google.co.in/citations?user=dmVU--EAAAAJ&hl=en" target="_blank" rel="noopener"><img src="icons/googlescholar.svg" alt="" width="16" height="16">Google Scholar</a>
           <a class="brand-link" href="https://dblp.org/pid/286/2631.html" target="_blank" rel="noopener"><img src="icons/dblp.svg" alt="" width="16" height="16">DBLP</a>
@@ -32,8 +32,13 @@
       </div>
     </div>
     <div class="profile-id-card">
-      <img class="profile-id-logo" src="icons/vidwan-logo.png" alt="Vidwan">
-      <a class="profile-id-value" href="https://vidwan.inflibnet.ac.in/profile/200413" target="_blank" rel="noopener">200413</a>
+      <a class="profile-id-vidwan" href="https://vidwan.inflibnet.ac.in/profile/200413" target="_blank" rel="noopener">
+        <img class="profile-id-logo" src="icons/vidwan-icon.png" alt="Vidwan">
+        <span class="profile-id-value">200413</span>
+      </a>
+      <a class="profile-id-sherni" href="https://sherni.inflibnet.ac.in/" target="_blank" rel="noopener">
+        <img src="icons/sherni-full.png" alt="SheRNI - She Research Network in India">
+      </a>
       <a class="profile-id-orcid" href="https://orcid.org/0000-0003-0213-2528" target="_blank" rel="noopener">
         <img src="icons/orcid.svg" alt="ORCID" width="18" height="18">
         <span>0000-0003-0213-2528</span>
@@ -187,7 +192,7 @@
         '<div class="pub-top">' +
           '<h3>' + esc(p.title) + '</h3>' +
           '<div class="pub-chips">' +
-            '<span class="chip-meta">' + iconCal + esc(p.year || '—') + '</span>' +
+            '<span class="chip-meta">' + iconCal + esc(p.year || '-') + '</span>' +
             '<span class="chip-meta">' + iconDoc + esc(TYPE_CHIP[p.type] || p.type) + '</span>' +
           '</div>' +
         '</div>' +

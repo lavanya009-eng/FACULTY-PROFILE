@@ -1,0 +1,12 @@
+---
+description: Never attribute commits to Cursor Agent / never add Co-authored-by Cursor
+alwaysApply: true
+---
+
+# No Cursor Agent contributor
+
+- Never add `Co-authored-by: Cursor` or any `cursoragent@cursor.com` trailer to commits.
+- Never list Cursor Agent as an author, co-author, or contributor in git history.
+- When committing: use `git commit-tree` (or equivalent) if a normal `git commit` injects Cursor trailers; verify `git log -1 --format="%B"` has no Cursor co-author before pushing.
+- If a commit already has a Cursor co-author trailer, amend or rewrite it out before push (and before merge to main).
+- Do not force-push `main` unless the user explicitly asks to strip Cursor from history/contributors.

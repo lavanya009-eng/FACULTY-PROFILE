@@ -859,6 +859,999 @@ main.notes-page{max-width:none;width:100%;margin-inline:0;padding-inline:clamp(1
   .note-card .project-index{display:block}
   .project-amount{grid-column:1;width:100%}
 }
+
+/* ===== Projects page: editorial portfolio ===== */
+.projects-page{
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  --proj-ink:var(--tx);
+  --proj-soft:color-mix(in srgb,var(--ac) 8%,var(--bg));
+}
+.projects-page .projects-masthead{
+  position:relative;
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(220px,.75fr);
+  gap:clamp(18px,3.5vw,36px);
+  align-items:end;
+  margin:10px 0 28px;
+  padding:clamp(22px,4vw,36px) clamp(18px,3vw,28px) clamp(20px,3.2vw,30px);
+  border:1px solid var(--bd);
+  border-radius:16px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 70% 90% at 100% 0%,color-mix(in srgb,var(--ac) 18%,transparent),transparent 55%),
+    linear-gradient(155deg,var(--ac2) 0%,var(--card) 42%,var(--card) 100%);
+  isolation:isolate;
+}
+.projects-page .projects-masthead::before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    repeating-linear-gradient(-18deg,transparent 0 14px,color-mix(in srgb,var(--ac) 4%,transparent) 14px 15px);
+  opacity:.55;
+  pointer-events:none;
+  z-index:0;
+}
+.projects-page .projects-masthead-copy,
+.projects-page .projects-masthead-figure{position:relative;z-index:1}
+.projects-page .projects-masthead-mark{
+  margin:0 0 10px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--ac);
+}
+.projects-page .projects-masthead h1{
+  margin:0 0 12px;
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(2rem,5.2vw,3.05rem);
+  font-weight:700;line-height:1.05;letter-spacing:-.02em;
+  color:var(--proj-ink);
+  max-width:12ch;
+}
+.projects-page .projects-lede{
+  margin:0 0 22px;
+  max-width:42ch;
+  font-size:clamp(.95rem,2vw,1.05rem);
+  line-height:1.55;
+  color:var(--mu);
+}
+.projects-page .projects-ledger{
+  list-style:none;margin:0;padding:14px 0 0;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;
+  border-top:1px solid color-mix(in srgb,var(--bd) 85%,var(--ac));
+}
+.projects-page .projects-ledger li{
+  display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+.projects-page .projects-ledger b{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.05rem,2.4vw,1.3rem);
+  font-weight:700;line-height:1.1;
+  color:var(--ac);font-variant-numeric:tabular-nums;
+}
+.projects-page .projects-ledger span{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+  color:var(--mu);
+}
+.projects-page .projects-masthead-figure{
+  display:grid;gap:14px;justify-items:end;align-content:end;
+}
+.projects-page .projects-masthead-photo{
+  width:min(168px,42vw);aspect-ratio:4/5;object-fit:cover;
+  border-radius:4px 14px 4px 14px;
+  border:1px solid color-mix(in srgb,var(--bd) 70%,var(--ac));
+  box-shadow:0 18px 40px rgba(15,40,55,.12);
+  animation:proj-photo-in .7s ease both;
+}
+.projects-page .projects-masthead-sum{
+  width:min(100%,220px);
+  padding:12px 0 0;
+  border-top:2px solid var(--ac);
+  text-align:right;
+  animation:proj-sum-in .75s .08s ease both;
+}
+.projects-page .projects-masthead-sum span{
+  display:block;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--mu);
+}
+.projects-page .projects-masthead-sum strong{
+  display:block;margin-top:4px;
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.55rem,3.4vw,2rem);
+  font-weight:700;line-height:1;color:var(--ac);
+  font-variant-numeric:tabular-nums;
+}
+.projects-page .projects-masthead-sum em{
+  display:block;margin-top:6px;font-style:normal;
+  font-size:.82rem;font-weight:600;color:var(--mu);
+}
+.projects-page .projects-portfolio{margin:0 0 28px}
+.projects-page .projects-section-head{
+  display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;
+  gap:8px 18px;margin:0 0 16px;padding-bottom:12px;
+  border-bottom:1px solid var(--bd);
+}
+.projects-page .projects-section-head h2{
+  margin:0;border:0;padding:0;
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.25rem,2.8vw,1.55rem);
+  font-weight:700;color:var(--tx);letter-spacing:-.01em;
+}
+.projects-page .projects-section-head .mu{margin:0;max-width:42ch}
+.projects-page .projects-list{
+  display:grid;gap:0;margin:0;
+  border-top:1px solid var(--bd);
+}
+.projects-page .project-card{
+  grid-template-columns:56px minmax(0,1fr) auto;
+  gap:clamp(10px,2vw,20px);
+  align-items:start;
+  margin:0;padding:22px 6px 22px 4px;
+  border:0;border-bottom:1px solid var(--bd);border-radius:0;
+  background:transparent;box-shadow:none;overflow:visible;
+  transition:background .2s ease,padding-left .2s ease;
+  animation:proj-row-in .55s ease both;
+}
+.projects-page .project-card:nth-child(1){animation-delay:.04s}
+.projects-page .project-card:nth-child(2){animation-delay:.1s}
+.projects-page .project-card:nth-child(3){animation-delay:.16s}
+.projects-page .project-card:nth-child(4){animation-delay:.22s}
+.projects-page .project-card::before{
+  top:22px;bottom:22px;width:2px;border-radius:2px;opacity:.9;
+}
+.projects-page .project-card:hover{
+  transform:none;
+  background:color-mix(in srgb,var(--ac) 5%,transparent);
+  border-color:var(--bd);
+  box-shadow:none;
+  padding-left:10px;
+}
+.projects-page .project-card.is-featured{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 10%,transparent),transparent 55%);
+}
+.projects-page .project-card.is-featured:hover{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 14%,transparent),transparent 60%);
+}
+.projects-page .project-index{
+  min-width:48px;padding-top:2px;
+  font-size:1.7rem;opacity:.85;
+  text-shadow:none;
+}
+.projects-page .project-main{gap:12px}
+.projects-page .project-card h3{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.02rem,2.4vw,1.22rem);
+  font-weight:560;line-height:1.35;letter-spacing:-.01em;
+  max-width:48ch;
+}
+.projects-page .project-foot{
+  border-top:0;padding-top:0;gap:10px 16px;align-items:center;
+}
+.projects-page .project-side{
+  min-width:148px;padding:2px 0 0 18px;
+  border-left:1px solid var(--bd);
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:10px;
+  align-self:stretch;
+}
+.projects-page .project-amount{
+  min-width:0;margin:0;padding:0;
+  border:0;border-radius:0;
+  background:transparent;align-items:flex-end;text-align:right;
+  align-self:auto;justify-content:center;
+}
+.projects-page .project-amount b{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:1.2rem;font-weight:700;
+}
+.projects-page .project-amount span{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  letter-spacing:.08em;
+}
+.projects-page .project-side .project-doc-btn{margin-left:0}
+.projects-page .funding-block{
+  margin-bottom:22px;padding:clamp(18px,3vw,26px);
+  border-radius:14px;
+  background:
+    linear-gradient(160deg,color-mix(in srgb,var(--ac2) 70%,var(--card)),var(--card));
+  box-shadow:none;
+}
+.projects-page .funding-head h2{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.2rem,2.6vw,1.45rem);
+  font-weight:700;letter-spacing:-.01em;color:var(--tx);
+}
+.projects-page .funding-layout,
+.patents-page .funding-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.4fr) minmax(180px,.7fr);
+  gap:clamp(18px,3vw,28px);
+  align-items:start;
+}
+.projects-page .funding-bars,
+.patents-page .funding-bars{margin:0}
+.projects-page .fund-track,
+.patents-page .fund-track{
+  height:8px;border-radius:2px;background:color-mix(in srgb,var(--bg) 70%,var(--bd));
+}
+.projects-page .fund-track i,
+.patents-page .fund-track i{
+  border-radius:2px;
+  width:0;
+  animation:proj-bar-fill 1s .35s cubic-bezier(.22,.7,.3,1) forwards;
+  background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 55%,#5b8fa8));
+}
+.projects-page .funding-summary,
+.patents-page .funding-summary{
+  margin:0;padding:4px 0 0 18px;
+  border-left:1px solid var(--bd);
+  display:grid;gap:12px;
+}
+.projects-page .funding-summary > div,
+.patents-page .funding-summary > div{
+  display:flex;justify-content:space-between;gap:12px;align-items:baseline;
+}
+.projects-page .funding-summary dt,
+.patents-page .funding-summary dt{
+  margin:0;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--mu);
+}
+.projects-page .funding-summary dd,
+.patents-page .funding-summary dd{
+  margin:0;font-weight:700;color:var(--tx);font-variant-numeric:tabular-nums;font-size:.92rem;
+}
+.projects-page .funding-summary-total,
+.patents-page .funding-summary-total{
+  margin-top:4px;padding-top:12px;border-top:1px solid var(--bd);
+}
+.projects-page .funding-summary-total dt,
+.projects-page .funding-summary-total dd,
+.patents-page .funding-summary-total dt,
+.patents-page .funding-summary-total dd{color:var(--ac)}
+@keyframes proj-photo-in{
+  from{opacity:0;transform:translateY(12px) scale(.98)}
+  to{opacity:1;transform:none}
+}
+@keyframes proj-sum-in{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
+}
+@keyframes proj-row-in{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+@keyframes proj-bar-fill{
+  from{width:0}
+  to{width:var(--w,0)}
+}
+@media (prefers-reduced-motion:reduce){
+  .projects-page .projects-masthead-photo,
+  .projects-page .projects-masthead-sum,
+  .projects-page .project-card,
+  .projects-page .fund-track i,
+  .patents-page .patents-masthead-photo,
+  .patents-page .patents-masthead-sum,
+  .patents-page .patent-card,
+  .patents-page .fund-track i{animation:none}
+  .projects-page .fund-track i,
+  .patents-page .fund-track i{width:var(--w,0)}
+}
+:root[data-theme="dark"] .projects-page .projects-masthead{
+  background:
+    radial-gradient(ellipse 70% 90% at 100% 0%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 55%),
+    linear-gradient(155deg,color-mix(in srgb,var(--ac2) 80%,#0b1218),var(--card));
+}
+:root[data-theme="dark"] .projects-page .projects-masthead-photo{
+  box-shadow:0 18px 40px rgba(0,0,0,.35);
+}
+:root[data-theme="dark"] .projects-page .project-card:hover{
+  background:color-mix(in srgb,var(--ac) 8%,transparent);
+  box-shadow:none;
+}
+:root[data-theme="dark"] .projects-page .project-amount{background:transparent}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .projects-page .projects-masthead{
+    background:
+      radial-gradient(ellipse 70% 90% at 100% 0%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 55%),
+      linear-gradient(155deg,color-mix(in srgb,var(--ac2) 80%,#0b1218),var(--card));
+  }
+  :root:not([data-theme="light"]) .projects-page .projects-masthead-photo{
+    box-shadow:0 18px 40px rgba(0,0,0,.35);
+  }
+  :root:not([data-theme="light"]) .projects-page .project-card:hover{
+    background:color-mix(in srgb,var(--ac) 8%,transparent);
+    box-shadow:none;
+  }
+  :root:not([data-theme="light"]) .projects-page .project-amount{background:transparent}
+}
+
+/* ===== Patents page: editorial portfolio ===== */
+.patents-page{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.patents-page .patents-masthead{
+  position:relative;
+  display:grid;gap:0;
+  margin:10px 0 26px;
+  padding:clamp(18px,3vw,26px) clamp(16px,2.8vw,24px) 0;
+  border:1px solid var(--bd);
+  border-radius:16px;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse 55% 80% at 92% 12%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 58%),
+    linear-gradient(155deg,var(--ac2) 0%,var(--card) 48%,var(--card) 100%);
+  isolation:isolate;
+}
+.patents-page .patents-masthead::before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,transparent 62%,color-mix(in srgb,var(--ac) 6%,transparent)),
+    repeating-linear-gradient(-18deg,transparent 0 18px,color-mix(in srgb,var(--ac) 3.5%,transparent) 18px 19px);
+  opacity:.7;pointer-events:none;z-index:0;
+}
+.patents-page .patents-masthead-top,
+.patents-page .patents-ledger{position:relative;z-index:1}
+.patents-page .patents-masthead-top{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(16px,3vw,28px);
+  align-items:center;
+  padding-bottom:clamp(16px,2.5vw,22px);
+}
+.patents-page .patents-masthead-copy{min-width:0}
+.patents-page .patents-masthead-mark{
+  margin:0 0 8px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ac);
+}
+.patents-page .patents-masthead h1{
+  margin:0 0 10px;
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.85rem,4.6vw,2.75rem);
+  font-weight:700;line-height:1.02;letter-spacing:-.025em;
+  color:var(--tx);max-width:10ch;
+}
+.patents-page .patents-lede{
+  margin:0;max-width:40ch;
+  font-size:clamp(.9rem,1.8vw,1rem);line-height:1.5;color:var(--mu);
+}
+.patents-page .patents-masthead-figure{
+  display:grid;gap:10px;justify-items:stretch;
+  width:min(148px,34vw);
+  flex-shrink:0;
+  animation:proj-photo-in .7s ease both;
+}
+.patents-page .patents-masthead-photo{
+  display:block;width:100%;aspect-ratio:5/6;object-fit:cover;object-position:center top;
+  border-radius:3px 12px 3px 12px;
+  border:1px solid color-mix(in srgb,var(--bd) 65%,var(--ac));
+  box-shadow:0 14px 32px rgba(15,40,55,.14);
+}
+.patents-page .patents-masthead-sum{
+  padding:8px 0 0;
+  border-top:2px solid var(--ac);
+  background:transparent;border-radius:0;
+  text-align:center;
+  animation:proj-sum-in .75s .1s ease both;
+}
+.patents-page .patents-masthead-sum strong{
+  display:block;
+  font-family:"Fraunces",Georgia,serif;
+  font-size:1.45rem;font-weight:700;line-height:1;color:var(--ac);
+  font-variant-numeric:tabular-nums;text-align:center;
+}
+.patents-page .patents-masthead-sum span{
+  display:block;margin-top:3px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);
+}
+.patents-page .patents-ledger{
+  list-style:none;margin:0;padding:14px 0;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 0;
+  border-top:1px solid color-mix(in srgb,var(--bd) 80%,var(--ac));
+}
+.patents-page .patents-ledger li{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;min-width:0;text-align:center;
+  padding:2px 10px;
+  border-right:1px solid color-mix(in srgb,var(--bd) 75%,transparent);
+}
+.patents-page .patents-ledger li:last-child{border-right:0}
+.patents-page .patents-ledger b{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.15rem,2.4vw,1.4rem);
+  font-weight:700;line-height:1.1;color:var(--ac);font-variant-numeric:tabular-nums;
+}
+.patents-page .patents-ledger span{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);
+}
+.patents-page .patents-portfolio{margin:0 0 28px}
+.patents-page .patents-section-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px 18px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--bd);
+}
+.patents-page .patents-section-head h2{
+  margin:0;border:0;padding:0;
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.25rem,2.8vw,1.55rem);
+  font-weight:700;color:var(--tx);letter-spacing:-.01em;
+}
+.patents-page .patents-list{
+  display:grid;gap:0;margin:0;border-top:1px solid var(--bd);
+}
+.patents-page .patent-card{
+  grid-template-columns:56px minmax(0,1fr) auto;
+  gap:clamp(10px,2vw,20px);align-items:start;
+  margin:0;padding:20px 4px 20px 4px;
+  border:0;border-bottom:1px solid var(--bd);border-radius:0;
+  background:transparent;box-shadow:none;overflow:visible;
+  transition:background .2s ease,padding-left .2s ease;
+  animation:proj-row-in .5s ease both;
+  color:var(--tx);
+}
+.patents-page .patent-card h3{color:var(--tx)}
+.patents-page .patent-card:nth-child(1){animation-delay:.04s}
+.patents-page .patent-card:nth-child(2){animation-delay:.1s}
+.patents-page .patent-card:nth-child(3){animation-delay:.16s}
+.patents-page .patent-card:nth-child(4){animation-delay:.22s}
+.patents-page .patent-card:nth-child(5){animation-delay:.28s}
+.patents-page .patent-card:nth-child(6){animation-delay:.34s}
+.patents-page .patent-card::before{top:22px;bottom:22px;width:2px;border-radius:2px;opacity:.9}
+.patents-page .patent-card:hover{
+  transform:none;
+  background:color-mix(in srgb,var(--ac) 5%,transparent);
+  border-color:var(--bd);box-shadow:none;padding-left:10px;
+}
+.patents-page .patent-card.is-indian,
+.patents-page .patent-card.is-design,
+.patents-page .patent-card.is-au{background:transparent}
+.patents-page .patent-card.is-indian:hover{background:color-mix(in srgb,#0f766e 7%,transparent)}
+.patents-page .patent-card.is-design:hover{background:color-mix(in srgb,#b45309 8%,transparent)}
+.patents-page .patent-card.is-au:hover{background:color-mix(in srgb,#1d4ed8 8%,transparent)}
+.patents-page .patent-card.is-au::before{background:#1d4ed8}
+.patents-page .project-index{min-width:48px;padding-top:2px;font-size:1.7rem;opacity:.85;text-shadow:none}
+.patents-page .project-main{gap:12px}
+.patents-page .patent-card h3{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.02rem,2.4vw,1.22rem);
+  font-weight:560;line-height:1.35;letter-spacing:-.01em;max-width:48ch;
+}
+.patents-page .project-foot{border-top:0;padding-top:0;gap:10px 16px;align-items:center}
+.patents-page .project-side{
+  min-width:148px;padding:2px 0 0 18px;
+  border-left:1px solid var(--bd);
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:10px;
+  align-self:stretch;
+}
+.patents-page .project-amount{
+  min-width:0;margin:0;padding:0;border:0;border-radius:0;
+  background:transparent;align-items:flex-end;text-align:right;align-self:auto;
+}
+.patents-page .project-amount b{
+  font-family:"Fraunces",Georgia,serif;font-size:1.2rem;font-weight:700;
+}
+.patents-page .project-amount span{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;
+}
+.patents-page .project-side .project-doc-btn{margin-left:0}
+.patents-page .funding-block{
+  margin-bottom:22px;padding:clamp(18px,3vw,26px);border-radius:14px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--ac2) 70%,var(--card)),var(--card));
+  box-shadow:none;
+}
+.patents-page .funding-head h2{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.2rem,2.6vw,1.45rem);
+  font-weight:700;letter-spacing:-.01em;color:var(--tx);
+}
+.patents-page .chip-meta.status-au{
+  background:rgba(29,78,216,.1);color:#1d4ed8;border-color:rgba(29,78,216,.28);
+}
+:root[data-theme="dark"] .patents-page .patents-masthead{
+  background:
+    radial-gradient(ellipse 55% 80% at 92% 12%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 58%),
+    linear-gradient(155deg,color-mix(in srgb,var(--ac2) 80%,#0b1218),var(--card));
+}
+:root[data-theme="dark"] .patents-page .patents-masthead-photo{box-shadow:0 14px 32px rgba(0,0,0,.4)}
+:root[data-theme="dark"] .patents-page .patents-masthead-sum{
+  background:transparent;
+  border-top-color:var(--ac);
+}
+:root[data-theme="dark"] .patents-page .patent-card.is-indian,
+:root[data-theme="dark"] .patents-page .patent-card.is-design,
+:root[data-theme="dark"] .patents-page .patent-card.is-au{background:transparent}
+:root[data-theme="dark"] .patents-page .patent-card:hover{box-shadow:none}
+:root[data-theme="dark"] .patents-page .project-amount{background:transparent}
+:root[data-theme="dark"] .patents-page .chip-meta.status-au{
+  background:rgba(96,165,250,.14);color:#93c5fd;border-color:rgba(96,165,250,.3);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .patents-page .patents-masthead{
+    background:
+      radial-gradient(ellipse 55% 80% at 92% 12%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 58%),
+      linear-gradient(155deg,color-mix(in srgb,var(--ac2) 80%,#0b1218),var(--card));
+  }
+  :root:not([data-theme="light"]) .patents-page .patents-masthead-photo{box-shadow:0 14px 32px rgba(0,0,0,.4)}
+  :root:not([data-theme="light"]) .patents-page .patents-masthead-sum{
+    background:transparent;
+    border-top-color:var(--ac);
+  }
+  :root:not([data-theme="light"]) .patents-page .patent-card.is-indian,
+  :root:not([data-theme="light"]) .patents-page .patent-card.is-design,
+  :root:not([data-theme="light"]) .patents-page .patent-card.is-au{background:transparent}
+  :root:not([data-theme="light"]) .patents-page .chip-meta.status-au{
+    background:rgba(96,165,250,.14);color:#93c5fd;border-color:rgba(96,165,250,.3);
+  }
+}
+@media (max-width:820px){
+  .projects-page .projects-masthead{grid-template-columns:1fr}
+  .projects-page .projects-masthead-figure{
+    justify-items:start;width:100%;
+    grid-template-columns:auto 1fr;align-items:end;gap:16px;
+  }
+  .projects-page .projects-masthead-photo{width:110px}
+  .projects-page .projects-masthead-sum{width:auto;text-align:left;border-top:0;border-left:2px solid var(--ac);padding:0 0 0 14px}
+  .projects-page .projects-masthead h1{max-width:none}
+  .patents-page .patents-masthead-top{
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:start;
+  }
+  .patents-page .patents-masthead-figure{width:min(120px,30vw)}
+  .patents-page .patents-masthead h1{max-width:none}
+  .projects-page .funding-layout,
+  .patents-page .funding-layout{grid-template-columns:1fr}
+  .projects-page .funding-summary,
+  .patents-page .funding-summary{padding:16px 0 0;border-left:0;border-top:1px solid var(--bd)}
+  .projects-page .project-card,
+  .patents-page .patent-card{grid-template-columns:48px minmax(0,1fr)}
+  .projects-page .project-side,
+  .patents-page .project-side{
+    grid-column:2;width:fit-content;justify-self:start;
+    border-left:0;padding:10px 0 0;flex-direction:row;flex-wrap:wrap;gap:12px;align-items:center;
+  }
+  .projects-page .project-amount,
+  .patents-page .project-amount{align-items:flex-start;text-align:left}
+}
+@media (max-width:560px){
+  .projects-page .projects-ledger{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .patents-page .patents-ledger{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px 0;
+  }
+  .patents-page .patents-ledger li:nth-child(2n){border-right:0}
+  .patents-page .patents-ledger li:nth-child(-n+2){padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--bd) 75%,transparent)}
+  .projects-page .projects-masthead-figure{grid-template-columns:1fr}
+  .projects-page .projects-masthead-photo{width:96px}
+  .patents-page .patents-masthead-top{grid-template-columns:1fr;gap:14px}
+  .patents-page .patents-masthead-figure{width:min(132px,48vw)}
+  .projects-page .project-card,
+  .patents-page .patent-card{grid-template-columns:1fr;padding-left:14px}
+  .projects-page .project-index,
+  .patents-page .project-index{display:none}
+  .projects-page .project-side,
+  .patents-page .project-side,
+  .programs-page .project-side{grid-column:1;width:100%}
+}
+
+/* ===== Programs page: editorial portfolio ===== */
+.programs-page{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.programs-page .programs-masthead{
+  position:relative;display:grid;gap:0;
+  margin:10px 0 26px;
+  padding:clamp(18px,3vw,26px) clamp(16px,2.8vw,24px) 0;
+  border:1px solid var(--bd);border-radius:16px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 55% 80% at 92% 12%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 58%),
+    linear-gradient(155deg,var(--ac2) 0%,var(--card) 48%,var(--card) 100%);
+  isolation:isolate;
+}
+.programs-page .programs-masthead::before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,transparent 62%,color-mix(in srgb,var(--ac) 6%,transparent)),
+    repeating-linear-gradient(-18deg,transparent 0 18px,color-mix(in srgb,var(--ac) 3.5%,transparent) 18px 19px);
+  opacity:.7;pointer-events:none;z-index:0;
+}
+.programs-page .programs-masthead-top,
+.programs-page .programs-ledger{position:relative;z-index:1}
+.programs-page .programs-masthead-top{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(16px,3vw,28px);align-items:center;
+  padding-bottom:clamp(16px,2.5vw,22px);
+}
+.programs-page .programs-masthead-mark{
+  margin:0 0 8px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);
+}
+.programs-page .programs-masthead h1{
+  margin:0 0 10px;
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.85rem,4.6vw,2.75rem);
+  font-weight:700;line-height:1.02;letter-spacing:-.025em;color:var(--tx);max-width:12ch;
+}
+.programs-page .programs-lede{
+  margin:0;max-width:40ch;
+  font-size:clamp(.9rem,1.8vw,1rem);line-height:1.5;color:var(--mu);
+}
+.programs-page .programs-masthead-figure{
+  display:grid;gap:10px;justify-items:stretch;
+  width:min(148px,34vw);flex-shrink:0;
+  animation:proj-photo-in .7s ease both;
+}
+.programs-page .programs-masthead-photo{
+  display:block;width:100%;aspect-ratio:5/6;object-fit:cover;object-position:center top;
+  border-radius:3px 12px 3px 12px;
+  border:1px solid color-mix(in srgb,var(--bd) 65%,var(--ac));
+  box-shadow:0 14px 32px rgba(15,40,55,.14);
+}
+.programs-page .programs-masthead-sum{
+  padding:8px 0 0;border-top:2px solid var(--ac);
+  background:transparent;text-align:center;
+  animation:proj-sum-in .75s .1s ease both;
+}
+.programs-page .programs-masthead-sum strong{
+  display:block;
+  font-family:"Fraunces",Georgia,serif;
+  font-size:1.45rem;font-weight:700;line-height:1;color:var(--ac);
+  font-variant-numeric:tabular-nums;text-align:center;
+}
+.programs-page .programs-masthead-sum span{
+  display:block;margin-top:3px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);
+}
+.programs-page .programs-ledger{
+  list-style:none;margin:0;padding:14px 0;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 0;
+  border-top:1px solid color-mix(in srgb,var(--bd) 80%,var(--ac));
+}
+.programs-page .programs-ledger li{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;min-width:0;text-align:center;padding:2px 10px;
+  border-right:1px solid color-mix(in srgb,var(--bd) 75%,transparent);
+}
+.programs-page .programs-ledger li:last-child{border-right:0}
+.programs-page .programs-ledger b{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.15rem,2.4vw,1.4rem);
+  font-weight:700;line-height:1.1;color:var(--ac);font-variant-numeric:tabular-nums;
+}
+.programs-page .programs-ledger span{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);
+}
+.programs-page .programs-portfolio{margin:0 0 28px}
+.programs-page .programs-section-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px 18px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--bd);
+}
+.programs-page .programs-section-head h2{
+  margin:0;border:0;padding:0;
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.25rem,2.8vw,1.55rem);
+  font-weight:700;color:var(--tx);letter-spacing:-.01em;
+}
+.programs-page .programs-list{
+  display:grid;gap:0;margin:0;border-top:1px solid var(--bd);
+}
+.programs-page .program-card{
+  grid-template-columns:56px minmax(0,1fr) auto;
+  gap:clamp(10px,2vw,20px);align-items:start;
+  margin:0;padding:20px 4px;
+  border:0;border-bottom:1px solid var(--bd);border-radius:0;
+  background:transparent;box-shadow:none;overflow:visible;color:var(--tx);
+  transition:background .2s ease,padding-left .2s ease;
+  animation:proj-row-in .5s ease both;
+}
+.programs-page .program-card:nth-child(1){animation-delay:.04s}
+.programs-page .program-card:nth-child(2){animation-delay:.1s}
+.programs-page .program-card:nth-child(3){animation-delay:.16s}
+.programs-page .program-card:nth-child(4){animation-delay:.22s}
+.programs-page .program-card:nth-child(5){animation-delay:.28s}
+.programs-page .program-card:nth-child(6){animation-delay:.34s}
+.programs-page .program-card::before{top:22px;bottom:22px;width:2px;border-radius:2px;opacity:.9}
+.programs-page .program-card:hover{
+  transform:none;border-color:var(--bd);box-shadow:none;padding-left:10px;
+  background:color-mix(in srgb,var(--ac) 5%,transparent);
+}
+.programs-page .program-card.is-workshop,
+.programs-page .program-card.is-ugc,
+.programs-page .program-card.is-aicte,
+.programs-page .program-card.is-fdp{background:transparent}
+.programs-page .program-card.is-workshop:hover{background:color-mix(in srgb,#0f766e 7%,transparent)}
+.programs-page .program-card.is-ugc:hover{background:color-mix(in srgb,#2563eb 8%,transparent)}
+.programs-page .program-card.is-aicte:hover{background:color-mix(in srgb,#b45309 8%,transparent)}
+.programs-page .program-card.is-fdp:hover{background:color-mix(in srgb,#0f5a74 8%,transparent)}
+.programs-page .program-card.is-fdp::before{background:#0f5a74}
+.programs-page .chip-meta.status-fdp{
+  background:rgba(15,90,116,.1);color:#0f5a74;border-color:rgba(15,90,116,.28);
+}
+.programs-page .project-index{min-width:48px;padding-top:2px;font-size:1.7rem;opacity:.85;text-shadow:none}
+.programs-page .project-main{gap:12px}
+.programs-page .program-card h3{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.02rem,2.4vw,1.22rem);
+  font-weight:560;line-height:1.35;letter-spacing:-.01em;max-width:48ch;color:var(--tx);
+}
+.programs-page .project-foot{border-top:0;padding-top:0;gap:10px 16px;align-items:center}
+.programs-page .project-side{
+  min-width:132px;padding:2px 0 0 18px;border-left:1px solid var(--bd);
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:10px;align-self:stretch;
+}
+.programs-page .project-amount{
+  min-width:0;margin:0;padding:0;border:0;border-radius:0;
+  background:transparent;align-items:flex-end;text-align:right;align-self:auto;
+}
+.programs-page .project-amount b{
+  font-family:"Fraunces",Georgia,serif;font-size:1.2rem;font-weight:700;
+}
+.programs-page .project-amount span{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;
+}
+.programs-page .project-side .project-doc-btn{margin-left:0}
+:root[data-theme="dark"] .programs-page .programs-masthead{
+  background:
+    radial-gradient(ellipse 55% 80% at 92% 12%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 58%),
+    linear-gradient(155deg,color-mix(in srgb,var(--ac2) 80%,#0b1218),var(--card));
+}
+:root[data-theme="dark"] .programs-page .programs-masthead-photo{box-shadow:0 14px 32px rgba(0,0,0,.4)}
+:root[data-theme="dark"] .programs-page .program-card.is-workshop,
+:root[data-theme="dark"] .programs-page .program-card.is-ugc,
+:root[data-theme="dark"] .programs-page .program-card.is-aicte,
+:root[data-theme="dark"] .programs-page .program-card.is-fdp{background:transparent}
+:root[data-theme="dark"] .programs-page .program-card:hover{box-shadow:none}
+:root[data-theme="dark"] .programs-page .project-amount{background:transparent}
+:root[data-theme="dark"] .programs-page .chip-meta.status-fdp{
+  background:rgba(125,211,240,.14);color:#7dd3f0;border-color:rgba(125,211,240,.3);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .programs-page .programs-masthead{
+    background:
+      radial-gradient(ellipse 55% 80% at 92% 12%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 58%),
+      linear-gradient(155deg,color-mix(in srgb,var(--ac2) 80%,#0b1218),var(--card));
+  }
+  :root:not([data-theme="light"]) .programs-page .programs-masthead-photo{box-shadow:0 14px 32px rgba(0,0,0,.4)}
+  :root:not([data-theme="light"]) .programs-page .program-card.is-workshop,
+  :root:not([data-theme="light"]) .programs-page .program-card.is-ugc,
+  :root:not([data-theme="light"]) .programs-page .program-card.is-aicte,
+  :root:not([data-theme="light"]) .programs-page .program-card.is-fdp{background:transparent}
+  :root:not([data-theme="light"]) .programs-page .chip-meta.status-fdp{
+    background:rgba(125,211,240,.14);color:#7dd3f0;border-color:rgba(125,211,240,.3);
+  }
+}
+@media (max-width:820px){
+  .programs-page .programs-masthead-top{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+  .programs-page .programs-masthead-figure{width:min(120px,30vw)}
+  .programs-page .programs-masthead h1{max-width:none}
+  .programs-page .program-card{grid-template-columns:48px minmax(0,1fr)}
+  .programs-page .project-side{
+    grid-column:2;width:fit-content;justify-self:start;
+    border-left:0;padding:10px 0 0;flex-direction:row;flex-wrap:wrap;gap:12px;align-items:center;
+  }
+  .programs-page .project-amount{align-items:flex-start;text-align:left}
+}
+@media (max-width:560px){
+  .programs-page .programs-ledger{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0;
+  }
+  .programs-page .programs-ledger li:nth-child(2n){border-right:0}
+  .programs-page .programs-ledger li:nth-child(-n+2){padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--bd) 75%,transparent)}
+  .programs-page .programs-masthead-top{grid-template-columns:1fr;gap:14px}
+  .programs-page .programs-masthead-figure{width:min(132px,48vw)}
+  .programs-page .program-card{grid-template-columns:1fr;padding-left:14px}
+  .programs-page .project-index{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .programs-page .programs-masthead-photo,
+  .programs-page .programs-masthead-sum,
+  .programs-page .program-card{animation:none}
+}
+
+/* ===== Talks page: editorial portfolio ===== */
+.talks-page{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.talks-page .talks-masthead{
+  position:relative;display:grid;gap:0;
+  margin:10px 0 26px;
+  padding:clamp(18px,3vw,26px) clamp(16px,2.8vw,24px) 0;
+  border:1px solid var(--bd);border-radius:16px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 55% 80% at 92% 12%,color-mix(in srgb,var(--ac) 16%,transparent),transparent 58%),
+    linear-gradient(155deg,var(--ac2) 0%,var(--card) 48%,var(--card) 100%);
+  isolation:isolate;
+}
+.talks-page .talks-masthead::before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(90deg,transparent 62%,color-mix(in srgb,var(--ac) 6%,transparent)),
+    repeating-linear-gradient(-18deg,transparent 0 18px,color-mix(in srgb,var(--ac) 3.5%,transparent) 18px 19px);
+  opacity:.7;pointer-events:none;z-index:0;
+}
+.talks-page .talks-masthead-top,
+.talks-page .talks-ledger{position:relative;z-index:1}
+.talks-page .talks-masthead-top{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(16px,3vw,28px);align-items:center;
+  padding-bottom:clamp(16px,2.5vw,22px);
+}
+.talks-page .talks-masthead-mark{
+  margin:0 0 8px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);
+}
+.talks-page .talks-masthead h1{
+  margin:0 0 10px;
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.85rem,4.6vw,2.75rem);
+  font-weight:700;line-height:1.02;letter-spacing:-.025em;color:var(--tx);max-width:11ch;
+}
+.talks-page .talks-lede{
+  margin:0;max-width:40ch;
+  font-size:clamp(.9rem,1.8vw,1rem);line-height:1.5;color:var(--mu);
+}
+.talks-page .talks-masthead-figure{
+  display:grid;gap:10px;justify-items:stretch;
+  width:min(148px,34vw);flex-shrink:0;
+  animation:proj-photo-in .7s ease both;
+}
+.talks-page .talks-masthead-photo{
+  display:block;width:100%;aspect-ratio:5/6;object-fit:cover;object-position:center top;
+  border-radius:3px 12px 3px 12px;
+  border:1px solid color-mix(in srgb,var(--bd) 65%,var(--ac));
+  box-shadow:0 14px 32px rgba(15,40,55,.14);
+}
+.talks-page .talks-masthead-sum{
+  padding:8px 0 0;border-top:2px solid var(--ac);
+  background:transparent;text-align:center;
+  animation:proj-sum-in .75s .1s ease both;
+}
+.talks-page .talks-masthead-sum strong{
+  display:block;
+  font-family:"Fraunces",Georgia,serif;
+  font-size:1.45rem;font-weight:700;line-height:1;color:var(--ac);
+  font-variant-numeric:tabular-nums;text-align:center;
+}
+.talks-page .talks-masthead-sum span{
+  display:block;margin-top:3px;
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);
+}
+.talks-page .talks-ledger{
+  list-style:none;margin:0;padding:14px 0;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 0;
+  border-top:1px solid color-mix(in srgb,var(--bd) 80%,var(--ac));
+}
+.talks-page .talks-ledger li{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;min-width:0;text-align:center;padding:2px 10px;
+  border-right:1px solid color-mix(in srgb,var(--bd) 75%,transparent);
+}
+.talks-page .talks-ledger li:last-child{border-right:0}
+.talks-page .talks-ledger b{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.15rem,2.4vw,1.4rem);
+  font-weight:700;line-height:1.1;color:var(--ac);font-variant-numeric:tabular-nums;
+}
+.talks-page .talks-ledger span{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:.66rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mu);
+}
+.talks-page .talks-portfolio{margin:0 0 28px}
+.talks-page .talks-section-head{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px 18px;margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--bd);
+}
+.talks-page .talks-section-head h2{
+  margin:0;border:0;padding:0;
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.25rem,2.8vw,1.55rem);
+  font-weight:700;color:var(--tx);letter-spacing:-.01em;
+}
+.talks-page .talks-list{
+  display:grid;gap:0;margin:0;border-top:1px solid var(--bd);
+}
+.talks-page .talk-card{
+  grid-template-columns:56px minmax(0,1fr) auto;
+  gap:clamp(10px,2vw,20px);align-items:start;
+  margin:0;padding:20px 4px;
+  border:0;border-bottom:1px solid var(--bd);border-radius:0;
+  background:transparent;box-shadow:none;overflow:visible;color:var(--tx);
+  transition:background .2s ease,padding-left .2s ease;
+  animation:proj-row-in .5s ease both;
+}
+.talks-page .talk-card:nth-child(1){animation-delay:.04s}
+.talks-page .talk-card:nth-child(2){animation-delay:.1s}
+.talks-page .talk-card:nth-child(3){animation-delay:.16s}
+.talks-page .talk-card:nth-child(4){animation-delay:.22s}
+.talks-page .talk-card:nth-child(5){animation-delay:.28s}
+.talks-page .talk-card:nth-child(6){animation-delay:.34s}
+.talks-page .talk-card::before{top:22px;bottom:22px;width:2px;border-radius:2px;opacity:.9}
+.talks-page .talk-card:hover{
+  transform:none;border-color:var(--bd);box-shadow:none;padding-left:10px;
+  background:color-mix(in srgb,var(--ac) 5%,transparent);
+}
+.talks-page .talk-card.is-invited,
+.talks-page .talk-card.is-resource,
+.talks-page .talk-card.is-keynote{background:transparent}
+.talks-page .talk-card.is-invited:hover{background:color-mix(in srgb,#0f766e 7%,transparent)}
+.talks-page .talk-card.is-resource:hover{background:color-mix(in srgb,#2563eb 8%,transparent)}
+.talks-page .talk-card.is-keynote:hover{background:color-mix(in srgb,#b45309 8%,transparent)}
+.talks-page .project-index{min-width:48px;padding-top:2px;font-size:1.7rem;opacity:.85;text-shadow:none}
+.talks-page .project-main{gap:12px}
+.talks-page .talk-card h3{
+  font-family:"Fraunces",Georgia,serif;
+  font-size:clamp(1.02rem,2.4vw,1.22rem);
+  font-weight:560;line-height:1.35;letter-spacing:-.01em;max-width:48ch;color:var(--tx);
+}
+.talks-page .project-foot{border-top:0;padding-top:0;gap:10px 16px;align-items:center}
+.talks-page .project-side{
+  min-width:112px;padding:2px 0 0 18px;border-left:1px solid var(--bd);
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:10px;align-self:stretch;
+}
+.talks-page .project-amount{
+  min-width:0;margin:0;padding:0;border:0;border-radius:0;
+  background:transparent;align-items:flex-end;text-align:right;align-self:auto;
+}
+.talks-page .project-amount b{
+  font-family:"Fraunces",Georgia,serif;font-size:1.2rem;font-weight:700;
+}
+.talks-page .project-amount span{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;
+}
+:root[data-theme="dark"] .talks-page .talks-masthead{
+  background:
+    radial-gradient(ellipse 55% 80% at 92% 12%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 58%),
+    linear-gradient(155deg,color-mix(in srgb,var(--ac2) 80%,#0b1218),var(--card));
+}
+:root[data-theme="dark"] .talks-page .talks-masthead-photo{box-shadow:0 14px 32px rgba(0,0,0,.4)}
+:root[data-theme="dark"] .talks-page .talk-card.is-invited,
+:root[data-theme="dark"] .talks-page .talk-card.is-resource,
+:root[data-theme="dark"] .talks-page .talk-card.is-keynote{background:transparent}
+:root[data-theme="dark"] .talks-page .talk-card:hover{box-shadow:none}
+:root[data-theme="dark"] .talks-page .project-amount{background:transparent}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) .talks-page .talks-masthead{
+    background:
+      radial-gradient(ellipse 55% 80% at 92% 12%,color-mix(in srgb,var(--ac) 14%,transparent),transparent 58%),
+      linear-gradient(155deg,color-mix(in srgb,var(--ac2) 80%,#0b1218),var(--card));
+  }
+  :root:not([data-theme="light"]) .talks-page .talks-masthead-photo{box-shadow:0 14px 32px rgba(0,0,0,.4)}
+  :root:not([data-theme="light"]) .talks-page .talk-card.is-invited,
+  :root:not([data-theme="light"]) .talks-page .talk-card.is-resource,
+  :root:not([data-theme="light"]) .talks-page .talk-card.is-keynote{background:transparent}
+}
+@media (max-width:820px){
+  .talks-page .talks-masthead-top{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+  .talks-page .talks-masthead-figure{width:min(120px,30vw)}
+  .talks-page .talks-masthead h1{max-width:none}
+  .talks-page .talk-card{grid-template-columns:48px minmax(0,1fr)}
+  .talks-page .project-side{
+    grid-column:2;width:fit-content;justify-self:start;
+    border-left:0;padding:10px 0 0;align-items:flex-start;
+  }
+  .talks-page .project-amount{align-items:flex-start;text-align:left}
+}
+@media (max-width:560px){
+  .talks-page .talks-ledger{
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0;
+  }
+  .talks-page .talks-ledger li:nth-child(2n){border-right:0}
+  .talks-page .talks-ledger li:nth-child(-n+2){padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--bd) 75%,transparent)}
+  .talks-page .talks-masthead-top{grid-template-columns:1fr;gap:14px}
+  .talks-page .talks-masthead-figure{width:min(132px,48vw)}
+  .talks-page .talk-card{grid-template-columns:1fr;padding-left:14px}
+  .talks-page .project-index{display:none}
+  .talks-page .project-side{grid-column:1;width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .talks-page .talks-masthead-photo,
+  .talks-page .talks-masthead-sum,
+  .talks-page .talk-card{animation:none}
+}
 @container pubcard (max-width:520px){
   .pub-top{flex-direction:column}
   .pub-chips{justify-content:flex-start;width:100%}

@@ -3,242 +3,265 @@
 <title>Dr Kampa Lavanya | Patents & Intellectual Property Rights</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Great+Vibes&family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"><script src="theme.js"></script></head><body>
 <nav><a href="index.html">Home</a><a href="about.html">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="patents.html" class=on>Patents</a><a href="programs.html">Programs</a><a href="talks.html">Talks</a><a href="students.html">Students</a><a href="notes.html">Lecture Notes</a><a href="contact.html">Contact</a></nav>
 <main class="pubs-page patents-page">
-  <section class="page-hero patents-hero">
-    <img class="page-hero-photo" src="photo.jpg" alt="Dr Kampa Lavanya">
-    <div class="page-hero-copy">
-      <h1>Patents &amp; IPR</h1>
-      <p class="mu">Granted and filed patents across cybersecurity, IoT, deep learning, and intelligent data analysis.</p>
+  <section class="patents-masthead" aria-labelledby="patents-title">
+    <div class="patents-masthead-top">
+      <div class="patents-masthead-copy">
+        <p class="patents-masthead-mark">Intellectual property</p>
+        <h1 id="patents-title">Patents &amp; IPR</h1>
+        <p class="patents-lede">Cybersecurity, IoT, deep learning, and intelligent data analysis - filed and granted across India and Australia.</p>
+      </div>
+      <aside class="patents-masthead-figure" aria-label="Patent portfolio">
+        <img class="patents-masthead-photo" src="photo.jpg" alt="Dr Kampa Lavanya">
+        <div class="patents-masthead-sum">
+          <strong data-count="6">0</strong>
+          <span>patents · 2020-2025</span>
+        </div>
+      </aside>
     </div>
-    <div class="projects-hero-fund">
-      <span>Portfolio</span>
-      <strong>6 patents</strong>
-      <em>5 Indian · 1 Australian</em>
+    <ul class="patents-ledger" aria-label="Portfolio snapshot">
+      <li><b data-count="5">0</b><span>Indian</span></li>
+      <li><b data-count="1">0</b><span>Australian</span></li>
+      <li><b data-count="1">0</b><span>Design</span></li>
+      <li><b data-count="2020" data-count-from="2016">2016</b><span>to 2025</span></li>
+    </ul>
+  </section>
+
+  <section class="patents-portfolio" aria-labelledby="filings-title">
+    <header class="patents-section-head">
+      <h2 id="filings-title">Patent filings</h2>
+      <div class="sort-wrap">
+        <span class="sort-caption">Sort by</span>
+        <div class="sort-dd" id="patent-sort-dd">
+          <button type="button" class="sort-trigger" id="patent-sort-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span id="patent-sort-label">Year (newest)</span>
+            <svg class="sort-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <ul class="sort-menu" id="patent-sort-menu" role="listbox" hidden>
+            <li role="option" data-value="year_desc" aria-selected="true">Year (newest)</li>
+            <li role="option" data-value="year_asc">Year (oldest)</li>
+            <li role="option" data-value="title_asc">Title (A-Z)</li>
+            <li role="option" data-value="title_desc">Title (Z-A)</li>
+            <li role="option" data-value="type">Type</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <div class="projects-list patents-list" id="patents-list">
+      <article class="project-card patent-card is-indian"
+        data-year="2025"
+        data-title="Intelligent Cybersecurity System for Detecting and Preventing Zero-Day Attacks Using Deep Learning"
+        data-type="indian"
+        data-org="Indian Patent Office"
+        data-period="202521041490"
+        data-org-label="Office"
+        data-period-label="Patent No."
+        data-files='[{"label":"Application details (202521041490)","id":"1P1Z3MqswbQhhSZJZWuzFhq1MTt7Ofspj"},{"label":"Patent number certificate","id":"1bWhMsv_Ag3Pzug4JWRCnj9gEerN8K-jC"}]'>
+        <div class="project-index" aria-hidden="true">01</div>
+        <div class="project-main">
+          <div class="project-top">
+            <span class="chip-meta status-on">Indian Patent</span>
+            <span class="chip-meta role-pill">Filed May 2025</span>
+          </div>
+          <h3>Intelligent Cybersecurity System for Detecting and Preventing Zero-Day Attacks Using Deep Learning</h3>
+          <div class="project-foot">
+            <span class="project-agency">Indian Patent Office</span>
+            <span class="project-period">Patent No. 202521041490</span>
+          </div>
+        </div>
+        <div class="project-side">
+          <div class="project-amount"><b>IPO</b><span>Jurisdiction</span></div>
+          <button type="button" class="project-doc-btn" data-open-docs aria-label="Open documents">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+            Documents
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card patent-card is-design"
+        data-year="2024"
+        data-title="IoT Based Robot for Underground Coal Mines"
+        data-type="design"
+        data-org="Indian Design Patent"
+        data-period="421903-001"
+        data-org-label="Office"
+        data-period-label="Design No."
+        data-files='[{"label":"Design grant certificate (421903-001)","id":"1a-RyaYuqvpUy_PaXjJTCNix4RwVq0yE0"},{"label":"Design filing copy","id":"1Z06Aegk79I5wtSJVfo2tHcCV54ze0LLa"}]'>
+        <div class="project-index" aria-hidden="true">02</div>
+        <div class="project-main">
+          <div class="project-top">
+            <span class="chip-meta status-design">Design Patent</span>
+            <span class="chip-meta role-pill">Filed Jul 2024</span>
+          </div>
+          <h3>IoT Based Robot for Underground Coal Mines</h3>
+          <div class="project-foot">
+            <span class="project-agency">Indian Design Patent</span>
+            <span class="project-period">Design No. 421903-001</span>
+          </div>
+        </div>
+        <div class="project-side">
+          <div class="project-amount"><b>Design</b><span>Category</span></div>
+          <button type="button" class="project-doc-btn" data-open-docs aria-label="Open documents">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+            Documents
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card patent-card is-indian"
+        data-year="2022"
+        data-title="Reliability-Driven Time Series Data Analysis in Multiple-Level Deep Learning Method"
+        data-type="indian"
+        data-org="Indian Patent Office"
+        data-period="202241075344"
+        data-org-label="Office"
+        data-period-label="Patent No."
+        data-files='[{"label":"Publication (202241075344)","id":"1mRDZNwjPmwND_Uz0-M27a3Njji93XaDv"}]'>
+        <div class="project-index" aria-hidden="true">03</div>
+        <div class="project-main">
+          <div class="project-top">
+            <span class="chip-meta status-on">Indian Patent</span>
+            <span class="chip-meta role-pill">Filed Dec 2022</span>
+          </div>
+          <h3>Reliability-Driven Time Series Data Analysis in Multiple-Level Deep Learning Method</h3>
+          <div class="project-foot">
+            <span class="project-agency">Indian Patent Office</span>
+            <span class="project-period">Patent No. 202241075344</span>
+          </div>
+        </div>
+        <div class="project-side">
+          <div class="project-amount"><b>IPO</b><span>Jurisdiction</span></div>
+          <button type="button" class="project-doc-btn" data-open-docs aria-label="Open documents">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+            Documents
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card patent-card is-indian"
+        data-year="2022"
+        data-title="A Computational System That Computes Network Condition in Cloud Based Software as a Service (SaaS)"
+        data-type="indian"
+        data-org="Indian Patent Office"
+        data-period="202241075345"
+        data-org-label="Office"
+        data-period-label="Patent No."
+        data-files='[{"label":"Publication (202241075345)","id":"1j_oW6a9bw7nuX5-R-sMx6vi5kYqSd00y"}]'>
+        <div class="project-index" aria-hidden="true">04</div>
+        <div class="project-main">
+          <div class="project-top">
+            <span class="chip-meta status-on">Indian Patent</span>
+            <span class="chip-meta role-pill">Filed Dec 2022</span>
+          </div>
+          <h3>A Computational System That Computes Network Condition in Cloud Based Software as a Service (SaaS)</h3>
+          <div class="project-foot">
+            <span class="project-agency">Indian Patent Office</span>
+            <span class="project-period">Patent No. 202241075345</span>
+          </div>
+        </div>
+        <div class="project-side">
+          <div class="project-amount"><b>IPO</b><span>Jurisdiction</span></div>
+          <button type="button" class="project-doc-btn" data-open-docs aria-label="Open documents">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+            Documents
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card patent-card is-indian"
+        data-year="2022"
+        data-title="Method and System for Utilizing Deep Learning Techniques for Implementing Electronic Authentication of an Entity Using Eye Blinking"
+        data-type="indian"
+        data-org="Indian Patent Office"
+        data-period="202241004656"
+        data-org-label="Office"
+        data-period-label="Patent No."
+        data-files='[{"label":"Publication (202241004656)","id":"1Ev6_znd7e0jPYLwOSZIH9SrpYiHYAS79"}]'>
+        <div class="project-index" aria-hidden="true">05</div>
+        <div class="project-main">
+          <div class="project-top">
+            <span class="chip-meta status-on">Indian Patent</span>
+            <span class="chip-meta role-pill">Published Feb 2022</span>
+          </div>
+          <h3>Method and System for Utilizing Deep Learning Techniques for Implementing Electronic Authentication of an Entity Using Eye Blinking</h3>
+          <div class="project-foot">
+            <span class="project-agency">Filed Jan 28, 2022</span>
+            <span class="project-period">Patent No. 202241004656</span>
+          </div>
+        </div>
+        <div class="project-side">
+          <div class="project-amount"><b>IPO</b><span>Jurisdiction</span></div>
+          <button type="button" class="project-doc-btn" data-open-docs aria-label="Open documents">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+            Documents
+          </button>
+        </div>
+      </article>
+
+      <article class="project-card patent-card is-au"
+        data-year="2020"
+        data-title="IANM-Data Analysis: Intelligent Data Analysis (Academic, Non-Academic) Using Machine Learning Programming"
+        data-type="australian"
+        data-org="IP Australia"
+        data-period="2020102877"
+        data-org-label="Office"
+        data-period-label="Patent No."
+        data-files='[{"label":"Australian patent certificate (2020102877)","id":"110SsrJbvFTixDlYWSOkNL3NHo8yZk5fP"}]'>
+        <div class="project-index" aria-hidden="true">06</div>
+        <div class="project-main">
+          <div class="project-top">
+            <span class="chip-meta status-au">Australian Patent</span>
+            <span class="chip-meta role-pill">Filed Oct 2020</span>
+          </div>
+          <h3>IANM-Data Analysis: Intelligent Data Analysis (Academic, Non-Academic) Using Machine Learning Programming</h3>
+          <div class="project-foot">
+            <span class="project-agency">IP Australia</span>
+            <span class="project-period">Patent No. 2020102877</span>
+          </div>
+        </div>
+        <div class="project-side">
+          <div class="project-amount"><b>AU</b><span>Jurisdiction</span></div>
+          <button type="button" class="project-doc-btn" data-open-docs aria-label="Open documents">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
+            Documents
+          </button>
+        </div>
+      </article>
     </div>
   </section>
 
-  <div class="pubs-metrics projects-metrics">
-    <div class="metric"><b>6</b><span>Total patents</span></div>
-    <div class="metric"><b>5</b><span>Indian</span></div>
-    <div class="metric"><b>1</b><span>Australian</span></div>
-    <div class="metric"><b>1</b><span>Design patent</span></div>
-  </div>
-
-  <div class="patents-results">
-  <div class="section-label patents-toolbar">
-    <div>
-      <h2>Patent filings</h2>
-      <p class="mu">Title, jurisdiction, and filing details for each record. Open Documents for certificates and publications.</p>
-    </div>
-    <div class="sort-wrap">
-      <span class="sort-caption">Sort by</span>
-      <div class="sort-dd" id="patent-sort-dd">
-        <button type="button" class="sort-trigger" id="patent-sort-trigger" aria-haspopup="listbox" aria-expanded="false">
-          <span id="patent-sort-label">Year (newest)</span>
-          <svg class="sort-caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <ul class="sort-menu" id="patent-sort-menu" role="listbox" hidden>
-          <li role="option" data-value="year_desc" aria-selected="true">Year (newest)</li>
-          <li role="option" data-value="year_asc">Year (oldest)</li>
-          <li role="option" data-value="title_asc">Title (A-Z)</li>
-          <li role="option" data-value="title_desc">Title (Z-A)</li>
-          <li role="option" data-value="type">Type</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="projects-list patents-list" id="patents-list">
-    <article class="project-card patent-card is-indian"
-      data-year="2025"
-      data-title="Intelligent Cybersecurity System for Detecting and Preventing Zero-Day Attacks Using Deep Learning"
-      data-type="indian"
-      data-org="Indian Patent Office"
-      data-period="202521041490"
-      data-org-label="Office"
-      data-period-label="Patent No."
-      data-files='[{"label":"Application details (202521041490)","id":"1P1Z3MqswbQhhSZJZWuzFhq1MTt7Ofspj"},{"label":"Patent number certificate","id":"1bWhMsv_Ag3Pzug4JWRCnj9gEerN8K-jC"}]'>
-      <div class="project-index" aria-hidden="true">01</div>
-      <div class="project-main">
-        <div class="project-top">
-          <span class="chip-meta status-on">Indian Patent</span>
-          <span class="chip-meta role-pill">Filed May 2025</span>
-        </div>
-        <h3>Intelligent Cybersecurity System for Detecting and Preventing Zero-Day Attacks Using Deep Learning</h3>
-        <div class="project-foot">
-          <span class="project-agency">Indian Patent Office</span>
-          <span class="project-period">Patent No. 202521041490</span>
-          <button type="button" class="project-doc-btn" data-open-docs aria-label="Open documents">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
-            Documents
-          </button>
-        </div>
-      </div>
-      <div class="project-amount"><b>IPO</b><span>Jurisdiction</span></div>
-    </article>
-
-    <article class="project-card patent-card is-design"
-      data-year="2024"
-      data-title="IoT Based Robot for Underground Coal Mines"
-      data-type="design"
-      data-org="Indian Design Patent"
-      data-period="421903-001"
-      data-org-label="Office"
-      data-period-label="Design No."
-      data-files='[{"label":"Design grant certificate (421903-001)","id":"1a-RyaYuqvpUy_PaXjJTCNix4RwVq0yE0"},{"label":"Design filing copy","id":"1Z06Aegk79I5wtSJVfo2tHcCV54ze0LLa"}]'>
-      <div class="project-index" aria-hidden="true">02</div>
-      <div class="project-main">
-        <div class="project-top">
-          <span class="chip-meta status-design">Design Patent</span>
-          <span class="chip-meta role-pill">Filed Jul 2024</span>
-        </div>
-        <h3>IoT Based Robot for Underground Coal Mines</h3>
-        <div class="project-foot">
-          <span class="project-agency">Indian Design Patent</span>
-          <span class="project-period">Design No. 421903-001</span>
-          <button type="button" class="project-doc-btn" data-open-docs aria-label="Open documents">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
-            Documents
-          </button>
-        </div>
-      </div>
-      <div class="project-amount"><b>Design</b><span>Category</span></div>
-    </article>
-
-    <article class="project-card patent-card is-indian"
-      data-year="2022"
-      data-title="Reliability-Driven Time Series Data Analysis in Multiple-Level Deep Learning Method"
-      data-type="indian"
-      data-org="Indian Patent Office"
-      data-period="202241075344"
-      data-org-label="Office"
-      data-period-label="Patent No."
-      data-files='[{"label":"Publication (202241075344)","id":"1mRDZNwjPmwND_Uz0-M27a3Njji93XaDv"}]'>
-      <div class="project-index" aria-hidden="true">03</div>
-      <div class="project-main">
-        <div class="project-top">
-          <span class="chip-meta status-on">Indian Patent</span>
-          <span class="chip-meta role-pill">Filed Dec 2022</span>
-        </div>
-        <h3>Reliability-Driven Time Series Data Analysis in Multiple-Level Deep Learning Method</h3>
-        <div class="project-foot">
-          <span class="project-agency">Indian Patent Office</span>
-          <span class="project-period">Patent No. 202241075344</span>
-          <button type="button" class="project-doc-btn" data-open-docs aria-label="Open documents">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
-            Documents
-          </button>
-        </div>
-      </div>
-      <div class="project-amount"><b>IPO</b><span>Jurisdiction</span></div>
-    </article>
-
-    <article class="project-card patent-card is-indian"
-      data-year="2022"
-      data-title="A Computational System That Computes Network Condition in Cloud Based Software as a Service (SaaS)"
-      data-type="indian"
-      data-org="Indian Patent Office"
-      data-period="202241075345"
-      data-org-label="Office"
-      data-period-label="Patent No."
-      data-files='[{"label":"Publication (202241075345)","id":"1j_oW6a9bw7nuX5-R-sMx6vi5kYqSd00y"}]'>
-      <div class="project-index" aria-hidden="true">04</div>
-      <div class="project-main">
-        <div class="project-top">
-          <span class="chip-meta status-on">Indian Patent</span>
-          <span class="chip-meta role-pill">Filed Dec 2022</span>
-        </div>
-        <h3>A Computational System That Computes Network Condition in Cloud Based Software as a Service (SaaS)</h3>
-        <div class="project-foot">
-          <span class="project-agency">Indian Patent Office</span>
-          <span class="project-period">Patent No. 202241075345</span>
-          <button type="button" class="project-doc-btn" data-open-docs aria-label="Open documents">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
-            Documents
-          </button>
-        </div>
-      </div>
-      <div class="project-amount"><b>IPO</b><span>Jurisdiction</span></div>
-    </article>
-
-    <article class="project-card patent-card is-indian"
-      data-year="2022"
-      data-title="Method and System for Utilizing Deep Learning Techniques for Implementing Electronic Authentication of an Entity Using Eye Blinking"
-      data-type="indian"
-      data-org="Indian Patent Office"
-      data-period="202241004656"
-      data-org-label="Office"
-      data-period-label="Patent No."
-      data-files='[{"label":"Publication (202241004656)","id":"1Ev6_znd7e0jPYLwOSZIH9SrpYiHYAS79"}]'>
-      <div class="project-index" aria-hidden="true">05</div>
-      <div class="project-main">
-        <div class="project-top">
-          <span class="chip-meta status-on">Indian Patent</span>
-          <span class="chip-meta role-pill">Published Feb 2022</span>
-        </div>
-        <h3>Method and System for Utilizing Deep Learning Techniques for Implementing Electronic Authentication of an Entity Using Eye Blinking</h3>
-        <div class="project-foot">
-          <span class="project-agency">Filed Jan 28, 2022</span>
-          <span class="project-period">Patent No. 202241004656</span>
-          <button type="button" class="project-doc-btn" data-open-docs aria-label="Open documents">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
-            Documents
-          </button>
-        </div>
-      </div>
-      <div class="project-amount"><b>IPO</b><span>Jurisdiction</span></div>
-    </article>
-
-    <article class="project-card patent-card is-au"
-      data-year="2020"
-      data-title="IANM-Data Analysis: Intelligent Data Analysis (Academic, Non-Academic) Using Machine Learning Programming"
-      data-type="australian"
-      data-org="IP Australia"
-      data-period="2020102877"
-      data-org-label="Office"
-      data-period-label="Patent No."
-      data-files='[{"label":"Australian patent certificate (2020102877)","id":"110SsrJbvFTixDlYWSOkNL3NHo8yZk5fP"}]'>
-      <div class="project-index" aria-hidden="true">06</div>
-      <div class="project-main">
-        <div class="project-top">
-          <span class="chip-meta status-au">Australian Patent</span>
-          <span class="chip-meta role-pill">Filed Oct 2020</span>
-        </div>
-        <h3>IANM-Data Analysis: Intelligent Data Analysis (Academic, Non-Academic) Using Machine Learning Programming</h3>
-        <div class="project-foot">
-          <span class="project-agency">IP Australia</span>
-          <span class="project-period">Patent No. 2020102877</span>
-          <button type="button" class="project-doc-btn" data-open-docs aria-label="Open documents">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></svg>
-            Documents
-          </button>
-        </div>
-      </div>
-      <div class="project-amount"><b>AU</b><span>Jurisdiction</span></div>
-    </article>
-  </div>
-  </div>
-
-  <section class="funding-block patent-summary">
+  <section class="funding-block patent-summary" aria-labelledby="ip-summary-title">
     <div class="funding-head">
-      <h2>IP summary</h2>
-      <p class="mu">Jurisdiction-wise patent count</p>
+      <h2 id="ip-summary-title">IP summary</h2>
     </div>
-    <div class="wrap funding-table-wrap">
-      <table class="funding-table">
-        <thead><tr><th>Jurisdiction / type</th><th>Count</th><th>Share</th></tr></thead>
-        <tbody>
-          <tr><td>Indian patents</td><td>4</td><td>67%</td></tr>
-          <tr><td>Indian design patent</td><td>1</td><td>17%</td></tr>
-          <tr><td>Australian patent</td><td>1</td><td>17%</td></tr>
-        </tbody>
-        <tfoot>
-          <tr><td>Total</td><td>6</td><td>100%</td></tr>
-        </tfoot>
-      </table>
+    <div class="funding-layout">
+      <div class="funding-bars" aria-label="Jurisdiction breakdown">
+        <div class="fund-row">
+          <div class="fund-row-top"><span>Indian patents</span><strong>4</strong></div>
+          <div class="fund-track"><i style="--w:67%"></i></div>
+          <div class="fund-row-meta">67% of portfolio</div>
+        </div>
+        <div class="fund-row">
+          <div class="fund-row-top"><span>Indian design</span><strong>1</strong></div>
+          <div class="fund-track"><i style="--w:17%"></i></div>
+          <div class="fund-row-meta">17% of portfolio</div>
+        </div>
+        <div class="fund-row">
+          <div class="fund-row-top"><span>Australian</span><strong>1</strong></div>
+          <div class="fund-track"><i style="--w:17%"></i></div>
+          <div class="fund-row-meta">17% of portfolio</div>
+        </div>
+      </div>
+      <dl class="funding-summary">
+        <div><dt>Indian</dt><dd>4 · 67%</dd></div>
+        <div><dt>Design</dt><dd>1 · 17%</dd></div>
+        <div><dt>Australian</dt><dd>1 · 17%</dd></div>
+        <div class="funding-summary-total"><dt>Total</dt><dd>6 · 100%</dd></div>
+      </dl>
     </div>
   </section>
 </main>
@@ -269,6 +292,30 @@
 </div>
 
 <script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animateCount(el) {
+    var to = Number(el.getAttribute('data-count'));
+    if (!isFinite(to)) return;
+    var from = Number(el.getAttribute('data-count-from'));
+    if (!isFinite(from)) from = 0;
+    if (reduce) { el.textContent = String(to); return; }
+    var start = null;
+    var dur = Math.min(1100, 480 + Math.abs(to - from) * 18);
+    function frame(ts) {
+      if (start === null) start = ts;
+      var t = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      var val = Math.round(from + (to - from) * eased);
+      el.textContent = String(val);
+      if (t < 1) requestAnimationFrame(frame);
+      else el.textContent = String(to);
+    }
+    requestAnimationFrame(frame);
+  }
+  document.querySelectorAll('[data-count]').forEach(animateCount);
+})();
+
 (function () {
   var list = document.getElementById('patents-list');
   var dd = document.getElementById('patent-sort-dd');

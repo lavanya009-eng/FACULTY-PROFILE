@@ -37,3 +37,9 @@ Multi-page static website for NAAC accreditation, SSR, AQAR, and DVV compliance.
 - 100% scale
 
 Last Updated: February 2026
+
+## Contribution policy
+
+Do not add Co-authored-by: Cursor or any cursoragent@cursor.com trailer to commits.
+GitHub Contributors for this project should list only human authors.
+
